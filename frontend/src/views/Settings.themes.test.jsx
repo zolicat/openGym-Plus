@@ -6,6 +6,7 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Settings from './Settings.jsx'
 import { bindUI } from '../components/ui.jsx'
+import { setWellnessBuild } from '../lib/build-caps.js'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -70,6 +71,7 @@ beforeEach(() => {
 })
 afterEach(() => {
   act(() => root.unmount())
+  setWellnessBuild(false)
   host.remove()
 })
 
@@ -80,6 +82,20 @@ const press = label => act(() => { [...rowOf('Halloween').querySelectorAll('.seg
 const footer = () => host.querySelector('.sect-f')?.textContent
 const at = (y, m, d) => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(y, m - 1, d, 12)) }
 afterEach(() => vi.useRealTimers())
+
+it('a late openGym+ channel result highlights Light, then a saved Dark stays selected', () => {
+  mocks.S.theme = 'dark'
+  const buttons = () => [...rowOf('Theme').querySelectorAll('.seg button')]
+  const selected = () => buttons().find(b => b.getAttribute('aria-pressed') === 'true').textContent
+  mount('look')
+  expect(selected()).toBe('Dark')
+  act(() => setWellnessBuild(true))
+  expect(selected()).toBe('Light')
+  act(() => buttons().find(b => b.textContent === 'Dark').click())
+  mocks.S = JSON.parse(JSON.stringify(mocks.S))
+  mount('look')
+  expect(selected()).toBe('Dark')
+})
 
 describe('Seasonal themes', () => {
   it('Look & Home opens the page, and names the theme that shows right now', () => {

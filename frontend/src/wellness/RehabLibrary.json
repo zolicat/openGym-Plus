@@ -1,0 +1,758 @@
+{
+  "source": "Open Rehab Exercises · © 2026 iRehab / Deno Orthopaedics",
+  "url": "https://github.com/cutemo0953/open-rehab-exercises/tree/e6b73ace2d07836d1a3363f4630214fea64128f1",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "节选动作名称与说明，由繁体转为简体，重新整理部位和类别，省略依赖特定术后阶段的时间与进阶安排。",
+  "references": {
+    "ucsf-shoulder": {
+      "name": "UCSF · 肩关节等长练习（第 2 页）",
+      "url": "https://sportsrehab.ucsf.edu/sites/g/files/tkssra10961/files/doc/Adhesive_Capsulitis_Protocol_Nov2025.pdf#page=2"
+    },
+    "aaos-shoulder": {
+      "name": "AAOS · 肩部训练（第 2 项）",
+      "url": "https://www.orthoinfo.org/bodypart/shoulder/rotator-cuff-and-shoulder-conditioning-program/"
+    },
+    "south-tees-pec": {
+      "name": "NHS South Tees · 胸前拉伸",
+      "url": "https://www.southtees.nhs.uk/resources/anterior-shoulder-stretch/"
+    },
+    "leeds-elbow": {
+      "name": "NHS Leeds · 肘关节等长练习",
+      "url": "https://leedscommunityhealthcare.nhs.uk/our-services-a-z/musculoskeletal-msk/elbow-problems/known-diagnosed-elbow-problems/elbow-osteoarthritis/"
+    },
+    "aaos-spine": {
+      "name": "AAOS · 脊柱训练",
+      "url": "https://www.orthoinfo.org/bodypart/back/spine-conditioning-program/"
+    },
+    "plymouth-serratus": {
+      "name": "NHS Plymouth · 仰卧前锯肌练习",
+      "url": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-anterior-shoulder-dislocation-6924/"
+    },
+    "ucsf-lat": {
+      "name": "UCSF · 上肢拉伸（第 2 页）",
+      "url": "https://sportsrehab.ucsf.edu/sites/g/files/tkssra10961/files/Upper%20Extremity%20Stretching%20Protocol.pdf#page=2"
+    }
+  },
+  "moves": [
+    {
+      "id": "ex-quad-set",
+      "name": "股四头肌收缩",
+      "instructions": "平躺，膝盖伸直，收紧大腿肌肉将膝盖往下压，维持5秒后放松。",
+      "region": "knee",
+      "category": "strength",
+      "also": [
+        "thigh"
+      ]
+    },
+    {
+      "id": "ex-slr-flexion",
+      "name": "直膝抬腿（前抬）",
+      "instructions": "平躺，收紧大腿，膝盖打直，将腿抬离床面约30公分，维持3秒后放下。",
+      "region": "knee",
+      "category": "strength",
+      "also": [
+        "thigh",
+        "hip"
+      ]
+    },
+    {
+      "id": "ex-heel-slides",
+      "name": "脚跟滑动",
+      "instructions": "平躺，脚跟沿床面滑动，慢慢弯曲膝盖至最大角度，再慢慢伸直。",
+      "region": "knee",
+      "category": "mobility"
+    },
+    {
+      "id": "ex-mini-squats-wall",
+      "name": "迷你深蹲（靠墙）",
+      "instructions": "背靠墙站立，双脚与肩同宽，慢慢弯曲膝盖下蹲约30度，维持3秒后站起。",
+      "region": "knee",
+      "category": "strength"
+    },
+    {
+      "id": "ex-hamstring-curls",
+      "name": "站立腿后弯举",
+      "instructions": "扶住椅背站立，将脚跟往臀部方向弯曲，维持3秒后放下。",
+      "region": "knee",
+      "category": "strength",
+      "also": [
+        "thigh"
+      ]
+    },
+    {
+      "id": "ex-calf-raises",
+      "name": "踮脚尖",
+      "instructions": "扶住椅背站立，双脚踮起脚尖，维持3秒后放下。",
+      "region": "knee",
+      "category": "strength",
+      "also": [
+        "calf",
+        "ankle"
+      ]
+    },
+    {
+      "id": "ex-stationary-bike",
+      "name": "固定式脚踏车",
+      "instructions": "座垫调高，低阻力踩踏，膝盖活动度需 >100° 才能完整踩一圈。",
+      "region": "knee",
+      "category": "other"
+    },
+    {
+      "id": "ex-hamstring-stretch",
+      "name": "坐姿腿后伸展",
+      "instructions": "坐在椅子边缘，一腿伸直脚跟着地，身体前倾感受大腿后侧伸展，维持30秒。",
+      "region": "knee",
+      "category": "stretch",
+      "also": [
+        "thigh"
+      ]
+    },
+    {
+      "id": "ex-ankle-pumps",
+      "name": "踝关节帮浦",
+      "instructions": "平躺，反覆将脚板往上翘（背屈）和往下压（蹠屈），促进血液循环。",
+      "region": "knee",
+      "category": "other",
+      "also": [
+        "calf",
+        "ankle"
+      ]
+    },
+    {
+      "id": "ex-gluteal-sets",
+      "name": "臀肌收缩",
+      "instructions": "平躺，夹紧臀部肌肉，维持5秒后放松。",
+      "region": "knee",
+      "category": "strength",
+      "also": [
+        "hip"
+      ]
+    },
+    {
+      "id": "ex-saq",
+      "name": "短弧股四头肌运动",
+      "instructions": "平躺，膝下垫毛巾卷，将小腿抬起伸直膝盖，维持3秒后放下。",
+      "region": "knee",
+      "category": "strength",
+      "also": [
+        "thigh"
+      ]
+    },
+    {
+      "id": "ex-slr-abduction",
+      "name": "直膝抬腿（侧抬）",
+      "instructions": "侧躺，膝盖打直，将上方的腿往外侧抬起约30公分，维持3秒后放下。",
+      "region": "knee",
+      "category": "strength",
+      "also": [
+        "thigh",
+        "hip"
+      ]
+    },
+    {
+      "id": "ex-slr-adduction",
+      "name": "直膝抬腿（内收）",
+      "instructions": "侧躺，上方的腿架在枕头上，下方的腿膝盖打直往上抬，维持3秒后放下。",
+      "region": "knee",
+      "category": "strength",
+      "also": [
+        "thigh",
+        "hip"
+      ]
+    },
+    {
+      "id": "ex-patellar-mob",
+      "name": "髌骨松动术",
+      "instructions": "坐着膝盖伸直放松，用手指轻轻推动髌骨（膝盖骨）上下左右，每方向10次。",
+      "region": "knee",
+      "category": "mobility"
+    },
+    {
+      "id": "ex-gait-training",
+      "name": "步态训练",
+      "instructions": "使用助行器或拐杖行走，注意脚跟先着地，重心移到患侧时维持稳定。",
+      "region": "knee",
+      "category": "other"
+    },
+    {
+      "id": "ex-aa-knee-flexion",
+      "name": "主动辅助膝弯曲",
+      "instructions": "坐在椅子上，用好脚帮忙把患侧脚往后推，增加膝盖弯曲角度。",
+      "region": "knee",
+      "category": "mobility"
+    },
+    {
+      "id": "ex-toe-raises",
+      "name": "站立翘脚尖",
+      "instructions": "扶住椅背站立，脚尖翘起脚跟着地，维持3秒后放下。",
+      "region": "knee",
+      "category": "strength",
+      "also": [
+        "calf",
+        "ankle"
+      ]
+    },
+    {
+      "id": "ex-wall-slides",
+      "name": "墙面滑动",
+      "instructions": "面墙站立，脚放墙上，让膝盖慢慢弯曲，脚沿墙面往下滑。",
+      "region": "knee",
+      "category": "mobility"
+    },
+    {
+      "id": "ex-mini-squats-60",
+      "name": "迷你深蹲（0-60度）",
+      "instructions": "双脚与肩同宽站立，慢慢蹲下至膝盖弯曲约60度，维持3秒后站起。不超过60度。",
+      "region": "knee",
+      "category": "strength"
+    },
+    {
+      "id": "ex-step-ups",
+      "name": "踏阶运动",
+      "instructions": "站在阶梯前，患侧脚先踏上，另一脚跟上站稳，再患侧脚先下来。",
+      "region": "knee",
+      "category": "other"
+    },
+    {
+      "id": "ex-seated-knee-ext",
+      "name": "坐姿伸膝运动",
+      "instructions": "坐在椅子上，慢慢将小腿抬起伸直膝盖，维持3秒后放下。",
+      "region": "knee",
+      "category": "strength",
+      "also": [
+        "thigh"
+      ]
+    },
+    {
+      "id": "ex-prone-knee-flex",
+      "name": "俯卧膝弯曲",
+      "instructions": "趴着，让患侧小腿自然下垂弯曲，利用重力增加膝盖弯曲角度。",
+      "region": "knee",
+      "category": "mobility",
+      "also": [
+        "thigh"
+      ]
+    },
+    {
+      "id": "ex-leg-press",
+      "name": "腿部推蹬",
+      "instructions": "坐在腿推机上，双脚放在踏板上，慢慢推出再收回。从轻重量开始逐步增加。",
+      "region": "knee",
+      "category": "strength",
+      "also": [
+        "thigh"
+      ]
+    },
+    {
+      "id": "ex-squats-progressive",
+      "name": "渐进深蹲",
+      "instructions": "双脚与肩同宽，慢慢蹲下，深度从60度渐进到90度。膝盖不超过脚尖。",
+      "region": "knee",
+      "category": "strength"
+    },
+    {
+      "id": "ex-step-downs",
+      "name": "踏阶下降",
+      "instructions": "站在阶梯上，慢慢用患侧脚控制下降，好脚先碰地再收回。强调股四头肌离心控制。",
+      "region": "knee",
+      "category": "other"
+    },
+    {
+      "id": "ex-single-leg-balance",
+      "name": "单脚站立平衡",
+      "instructions": "扶住椅背，慢慢抬起好脚，用患侧单脚站立维持30秒。逐步减少扶持。",
+      "region": "knee",
+      "category": "other"
+    },
+    {
+      "id": "ex-stair-climbing",
+      "name": "爬楼梯（交替步）",
+      "instructions": "上楼梯时好脚先上，下楼梯时患侧先下。目标是交替步态（一步一阶）。",
+      "region": "knee",
+      "category": "other"
+    },
+    {
+      "id": "ex-elliptical",
+      "name": "椭圆机",
+      "instructions": "低阻力踩踏椭圆机，维持稳定速度。比跑步机更低冲击。",
+      "region": "knee",
+      "category": "other"
+    },
+    {
+      "id": "ex-sit-to-stand",
+      "name": "坐到站（不扶手）",
+      "instructions": "坐在椅子上，双手交叉放胸前，用腿部力量站起来再坐下。",
+      "region": "knee",
+      "category": "other"
+    },
+    {
+      "id": "ex-single-leg-squat",
+      "name": "单脚深蹲（部分）",
+      "instructions": "患侧单脚站立，好脚抬起，慢慢蹲下约30-45度再站起。需要时可扶椅子。",
+      "region": "knee",
+      "category": "strength"
+    },
+    {
+      "id": "ex-lateral-step-ups",
+      "name": "侧向踏阶",
+      "instructions": "站在阶梯侧面，患侧脚侧向踏上阶梯，站稳后再下来。训练侧向稳定性。",
+      "region": "knee",
+      "category": "strength"
+    },
+    {
+      "id": "ex-balance-board",
+      "name": "平衡板训练",
+      "instructions": "站在平衡板或BOSU球上，维持平衡30秒。旁边放椅子以策安全。",
+      "region": "knee",
+      "category": "other"
+    },
+    {
+      "id": "ex-walking-program",
+      "name": "渐进步行计划",
+      "instructions": "在平地行走，每周增加5分钟。目标从10分钟渐进到30分钟。注意步态稳定。",
+      "region": "knee",
+      "category": "other"
+    },
+    {
+      "id": "ex-swimming",
+      "name": "游泳／水中行走",
+      "instructions": "伤口完全愈合后，可在泳池中行走或游泳。水的浮力减轻关节负担。",
+      "region": "knee",
+      "category": "other"
+    },
+    {
+      "id": "ex-forearm-pronation-supination",
+      "name": "前臂旋前/旋后",
+      "instructions": "手肘弯曲90度贴于身侧，手掌朝上翻转至朝下，再翻回朝上。动作缓慢且在无痛范围内进行。",
+      "region": "elbow",
+      "category": "mobility",
+      "also": [
+        "arm"
+      ]
+    },
+    {
+      "id": "ex-elbow-flexion-aarom",
+      "name": "肘屈曲辅助主动活动",
+      "instructions": "坐着，前臂放桌面上。用另一只手轻轻辅助，弯曲手肘让手靠近肩膀。在医师允许的角度范围内缓慢进行。",
+      "region": "elbow",
+      "category": "mobility",
+      "also": [
+        "arm"
+      ]
+    },
+    {
+      "id": "ex-elbow-extension-passive",
+      "name": "肘伸直（被动/重力辅助）",
+      "instructions": "仰躺或坐着，让手臂自然悬垂或在桌面上伸直。利用重力或另一只手轻柔地协助伸直手肘。注意：鹰嘴突骨折术后禁止主动用力伸直。",
+      "region": "elbow",
+      "category": "mobility",
+      "also": [
+        "arm"
+      ]
+    },
+    {
+      "id": "ex-isometric-elbow-flexion",
+      "name": "肘屈曲等长收缩",
+      "instructions": "手肘弯曲90度，另一只手压住前臂上方。轻轻用力往上弯（约30%力量），但手不要真的动。维持5秒后放松。",
+      "region": "elbow",
+      "category": "strength",
+      "also": [
+        "arm"
+      ]
+    },
+    {
+      "id": "ex-toe-curls",
+      "name": "脚趾抓握运动",
+      "instructions": "坐着，脚平放地面。用脚趾抓地板，像要把毛巾抓起来一样，维持3秒后放松。",
+      "region": "ankle",
+      "category": "strength"
+    },
+    {
+      "id": "ex-toe-spreads",
+      "name": "脚趾张开运动",
+      "instructions": "坐着，脚平放地面。尽量把五根脚趾张开，维持3秒后放松。如果做不到也没关系，尽力就好。",
+      "region": "ankle",
+      "category": "strength"
+    },
+    {
+      "id": "ex-short-foot",
+      "name": "短足运动（足弓启动）",
+      "instructions": "坐着，脚平放地面。不卷曲脚趾，用足底肌肉把足弓拱起来（像把脚掌缩短）。维持5秒后放松。这是最重要的足部内在肌训练。",
+      "region": "ankle",
+      "category": "strength"
+    },
+    {
+      "id": "ex-ankle-isometric-inversion",
+      "name": "踝内翻等长收缩",
+      "instructions": "坐着，把脚的内侧靠在固定物（墙壁或桌脚）上。脚向内推但不要动，维持5秒。这是等长收缩，不会产生关节移动。",
+      "region": "ankle",
+      "category": "strength"
+    },
+    {
+      "id": "ex-ankle-isometric-eversion",
+      "name": "踝外翻等长收缩",
+      "instructions": "坐着，把脚的外侧靠在固定物上。脚向外推但不要动，维持5秒。",
+      "region": "ankle",
+      "category": "strength"
+    },
+    {
+      "id": "ex-kegel-slow",
+      "name": "凯格尔运动（慢缩）",
+      "instructions": "收缩骨盆底肌肉（像在忍住排尿或排气的感觉），不要动到腹部、大腿或臀部。维持收缩，然后放松。随着训练进步，逐渐延长收缩时间。",
+      "region": "pelvic",
+      "category": "strength"
+    },
+    {
+      "id": "ex-kegel-quick",
+      "name": "凯格尔运动（快缩）",
+      "instructions": "快速收缩骨盆底肌肉然后立即放松，像在快速夹紧又松开。这是训练快缩肌纤维，用于咳嗽、打喷嚏时防止漏尿。",
+      "region": "pelvic",
+      "category": "strength"
+    },
+    {
+      "id": "ex-pelvic-floor-breathing",
+      "name": "骨盆底协调呼吸",
+      "instructions": "仰卧或坐着。吸气时放松骨盆底肌肉，感觉骨盆底向下微微扩张。吐气时轻轻收缩骨盆底肌肉。呼吸与骨盆底的协调是正确训练的基础。",
+      "region": "pelvic",
+      "category": "other"
+    },
+    {
+      "id": "ex-bridge-pelvic-floor",
+      "name": "桥式（骨盆底整合）",
+      "instructions": "仰卧屈膝，双脚与肩同宽。先收缩骨盆底肌肉，然后慢慢抬起臀部离开床面。在最高点维持，保持骨盆底收缩和正常呼吸。慢慢放下臀部，再放松骨盆底。",
+      "region": "pelvic",
+      "category": "strength"
+    },
+    {
+      "id": "ex-ta-activation",
+      "name": "腹横肌启动（核心-骨盆底连动）",
+      "instructions": "仰卧屈膝。吐气时轻轻将肚脐往脊椎方向收，同时收缩骨盆底肌肉。不要憋气，不要动到腰椎。这是核心肌群与骨盆底的连动训练。",
+      "region": "pelvic",
+      "category": "strength",
+      "also": [
+        "core"
+      ]
+    },
+    {
+      "id": "ex-adductor-squeeze-pf",
+      "name": "夹球运动（内收肌-骨盆底）",
+      "instructions": "仰卧屈膝，双膝间夹一个枕头或软球。轻轻夹紧枕头，同时收缩骨盆底肌肉。维持5秒后同时放松。内收肌与骨盆底有神经连结，可以帮助感觉骨盆底收缩。",
+      "region": "pelvic",
+      "category": "strength"
+    },
+    {
+      "id": "ex-knack-maneuver",
+      "name": "预收缩技巧（The Knack）",
+      "instructions": "在咳嗽、打喷嚏、提重物、或大笑之前，先快速收缩骨盆底肌肉。维持收缩直到压力动作结束后再放松。这是防止应力性尿失禁最重要的实用技巧。",
+      "region": "pelvic",
+      "category": "other"
+    },
+    {
+      "id": "ex-hip-flexion-supine",
+      "name": "仰卧髋屈曲",
+      "instructions": "仰卧，患侧膝盖弯曲，足跟沿床面滑向臀部方向，在无痛范围内屈曲髋关节，缓慢回到起始位置",
+      "region": "hip",
+      "category": "mobility"
+    },
+    {
+      "id": "ex-hip-abduction-sidelying",
+      "name": "侧躺髋外展",
+      "instructions": "侧躺，患侧在上，保持身体一直线，缓慢将上方腿向天花板方向抬起，维持2秒后缓慢放下",
+      "region": "hip",
+      "category": "strength"
+    },
+    {
+      "id": "ex-hip-extension-prone",
+      "name": "俯卧髋伸展",
+      "instructions": "俯卧，膝盖伸直，收紧臀肌将患侧腿向上抬起约15度，维持后缓慢放下",
+      "region": "hip",
+      "category": "strength"
+    },
+    {
+      "id": "ex-clam-shell",
+      "name": "蛤蜊式运动",
+      "instructions": "侧躺，双膝弯曲约45度，双脚并拢，上方膝盖像蛤蜊开合般向上打开，骨盆不旋转，缓慢回到起始",
+      "region": "hip",
+      "category": "strength"
+    },
+    {
+      "id": "ex-bridging",
+      "name": "桥式运动",
+      "instructions": "仰卧屈膝，双脚平放，收紧臀肌将骨盆抬离床面至肩膝成一直线，维持后缓慢放下",
+      "region": "hip",
+      "category": "strength",
+      "also": [
+        "core"
+      ]
+    },
+    {
+      "id": "ex-pendulum",
+      "name": "钟摆运动",
+      "instructions": "站立，健侧手扶桌，患侧手臂自然下垂，利用身体重心移动带动手臂做前后、左右及画圆摆动",
+      "region": "shoulder",
+      "category": "mobility"
+    },
+    {
+      "id": "ex-passive-shoulder-flexion",
+      "name": "被动肩屈曲",
+      "instructions": "仰卧，健侧手握住患侧手腕，协助患侧手臂向头顶方向举起，在无痛范围内缓慢移动",
+      "region": "shoulder",
+      "category": "mobility"
+    },
+    {
+      "id": "ex-scapular-squeeze",
+      "name": "肩胛骨夹挤",
+      "instructions": "坐或站，双手自然放松，将两侧肩胛骨向中间夹紧，维持5秒后放松",
+      "region": "shoulder",
+      "category": "strength"
+    },
+    {
+      "id": "ex-grip-strengthening",
+      "name": "握力训练",
+      "instructions": "手握软球或毛巾，用力握紧维持5秒后放松，重复",
+      "region": "hand",
+      "category": "strength"
+    },
+    {
+      "id": "ex-wrist-arom",
+      "name": "腕关节主动活动",
+      "instructions": "前臂放于桌面，手掌悬空，缓慢做腕屈伸、尺桡偏移及旋前旋后动作",
+      "region": "wrist",
+      "category": "mobility"
+    },
+    {
+      "id": "ex-chin-tuck",
+      "name": "收下巴运动",
+      "instructions": "坐或站，眼睛平视前方，将下巴向后收（做双下巴动作），维持5秒后放松",
+      "region": "neck",
+      "category": "strength"
+    },
+    {
+      "id": "ex-diaphragmatic-breathing",
+      "name": "腹式呼吸",
+      "instructions": "仰卧或坐姿，一手放胸口一手放腹部，鼻子吸气让腹部鼓起，嘴巴缓慢吐气让腹部下沉",
+      "region": "core",
+      "category": "mobility",
+      "also": [
+        "chest"
+      ]
+    },
+    {
+      "id": "ex-pelvic-tilt",
+      "name": "骨盆倾斜运动",
+      "instructions": "仰卧屈膝，收紧腹肌将下背部平贴床面（消除腰椎弧度），维持5秒后放松",
+      "region": "back",
+      "category": "strength",
+      "also": [
+        "core"
+      ]
+    },
+    {
+      "id": "ex-log-roll",
+      "name": "圆木翻身",
+      "instructions": "仰卧，弯曲双膝，双手交叉于胸前或放于身侧，肩膀与髋部同时翻向一侧（身体保持一直线），避免扭转脊椎",
+      "region": "core",
+      "category": "other"
+    },
+    {
+      "id": "ex-ankle-circles",
+      "name": "踝关节画圆",
+      "instructions": "坐姿或仰卧，抬起患侧脚，以踝关节为轴缓慢顺时针画圆10次，再逆时针10次",
+      "region": "ankle",
+      "category": "mobility"
+    },
+    {
+      "id": "ex-towel-scrunches",
+      "name": "毛巾抓握运动",
+      "instructions": "坐姿，将毛巾铺在地板上，用脚趾反覆抓毛巾向自己方向拉",
+      "region": "ankle",
+      "category": "strength"
+    },
+    {
+      "id": "ex-ankle-dorsiflexion",
+      "name": "踝背屈伸展",
+      "instructions": "坐姿，用毛巾套住前脚掌，双手拉毛巾将脚板向身体方向勾起，感觉小腿后侧伸展，维持30秒",
+      "region": "ankle",
+      "category": "stretch",
+      "also": [
+        "calf"
+      ]
+    },
+    {
+      "id": "ex-towel-stretch",
+      "name": "毛巾伸展（膝伸直）",
+      "instructions": "坐姿，将毛巾套住脚底，双手拉毛巾同时尽量伸直膝盖，维持30秒",
+      "region": "knee",
+      "category": "stretch"
+    },
+    {
+      "id": "ex-terminal-knee-ext",
+      "name": "终端膝伸直",
+      "instructions": "仰卧，膝下垫卷毛巾，收紧股四头肌将膝盖完全伸直压向毛巾，维持5秒后放松",
+      "region": "knee",
+      "category": "strength"
+    },
+    {
+      "id": "ex-ctr-finger-tendon-glide",
+      "name": "手指肌腱滑动运动（五姿势）",
+      "instructions": "依序做五个手指姿势：伸直→勾指→握拳→桌面拳→直拳。每个姿势维持5秒，慢慢转换。促进肌腱在腕隧道内滑动，预防沾黏。",
+      "region": "wrist",
+      "category": "mobility",
+      "also": [
+        "hand"
+      ]
+    },
+    {
+      "id": "ex-ctr-median-nerve-glide",
+      "name": "正中神经滑动运动（六姿势）",
+      "instructions": "依序做六个姿势：握拳→手指伸直腕中立→手指伸直腕伸展→手指伸直腕+拇指伸展→前臂旋后→另一手轻拉拇指。每个姿势维持5秒。感觉轻微牵拉即可，不可有疼痛或麻感加重。",
+      "region": "wrist",
+      "category": "mobility"
+    },
+    {
+      "id": "ex-ctr-thumb-opposition",
+      "name": "拇指对掌运动",
+      "instructions": "拇指依序碰触食指、中指、无名指、小指的指尖，每次碰触后维持3秒再换下一指。动作轻柔，不需用力捏。训练正中神经支配的大鱼际肌。",
+      "region": "wrist",
+      "category": "mobility",
+      "also": [
+        "hand"
+      ]
+    },
+    {
+      "id": "ex-ctr-composite-fist",
+      "name": "轻柔握拳（约三成力）",
+      "instructions": "将所有手指慢慢弯曲握拳，约三成力道即可。维持5秒后慢慢张开。切勿用力握紧，目的是维持肌腱滑动，不是训练握力。",
+      "region": "wrist",
+      "category": "mobility",
+      "also": [
+        "hand"
+      ]
+    },
+    {
+      "id": "ex-ctr-wrist-extension-arom",
+      "name": "腕伸展主动活动（轻柔、禁屈曲）",
+      "instructions": "前臂放在桌面，手掌悬空。轻柔地将手腕向上伸展（背屈），维持5秒后回到中立。此阶段禁止手腕向下弯曲（屈曲）。",
+      "region": "wrist",
+      "category": "mobility"
+    },
+    {
+      "id": "ex-ctr-finger-spread",
+      "name": "手指开合运动",
+      "instructions": "手掌朝下平放，手指尽量张开（外展），维持3秒，再并拢（内收）。训练手内在肌，维持手指灵活度。",
+      "region": "wrist",
+      "category": "mobility",
+      "also": [
+        "hand"
+      ]
+    },
+    {
+      "id": "ex-ctr-edema-elevation",
+      "name": "手部抬高＋握拳帮浦",
+      "instructions": "将手抬高至心脏以上（可靠在枕头上），反覆轻柔握拳再张开，促进静脉回流与消肿。每次持续约1-2分钟。",
+      "region": "wrist",
+      "category": "other"
+    },
+    {
+      "id": "ex-shoulder-flexion-wall",
+      "name": "肩前屈等长推墙",
+      "instructions": "面对墙站稳，上臂贴近身体，屈肘约 90°，拳面抵墙。轻轻向前推，保持手腕平直、肩肘不动，再放松。不要前倾或耸肩。",
+      "region": "shoulder",
+      "category": "strength",
+      "sourceId": "ucsf-shoulder"
+    },
+    {
+      "id": "ex-shoulder-abduction-wall",
+      "name": "肩外展等长推墙",
+      "instructions": "练习侧靠墙站立，上臂自然垂下，屈肘约 90°。用上臂外侧轻轻向侧方抵墙，保持身体直立，再放松。不要侧倾或耸肩。",
+      "region": "shoulder",
+      "category": "strength",
+      "sourceId": "ucsf-shoulder"
+    },
+    {
+      "id": "ex-shoulder-extension-wall",
+      "name": "肩后伸等长推墙",
+      "instructions": "背靠墙站立，上臂贴近身体，屈肘约 90°。用肘部轻轻向后抵墙，保持肩和手臂位置不变，再放松。不要挺腹或弓腰。",
+      "region": "shoulder",
+      "category": "strength",
+      "sourceId": "ucsf-shoulder"
+    },
+    {
+      "id": "ex-posterior-shoulder-stretch",
+      "name": "肩后侧横臂拉伸",
+      "instructions": "坐直或站直，放松双肩。将一臂横过胸前，另一手托住上臂轻轻拉近，肩后侧略有牵拉时停住，缓慢松开。避开肘关节，不要拉到疼痛。",
+      "region": "shoulder",
+      "category": "stretch",
+      "sourceId": "aaos-shoulder"
+    },
+    {
+      "id": "ex-doorway-pec-stretch",
+      "name": "门框胸肌拉伸",
+      "instructions": "站在门口，一侧前臂贴住门框，肘与肩同高。靠门框的一侧脚向前迈小步，胸前稍有牵拉感即停，再缓慢退回。肩前方疼痛时停止。",
+      "region": "chest",
+      "category": "stretch",
+      "also": [
+        "shoulder"
+      ],
+      "sourceId": "south-tees-pec"
+    },
+    {
+      "id": "ex-isometric-elbow-extension",
+      "name": "伸肘等长抗阻",
+      "instructions": "坐直，上臂靠近身体，屈肘，另一手从下方托住练习侧手腕。练习侧轻轻向下用力，像要伸直肘部，另一手抵住使肘角度不变，再放松。避免猛压。",
+      "region": "elbow",
+      "category": "strength",
+      "also": [
+        "arm"
+      ],
+      "sourceId": "leeds-elbow"
+    },
+    {
+      "id": "ex-modified-side-plank",
+      "name": "屈膝侧桥",
+      "instructions": "侧卧，下侧腿屈膝，上侧腿伸直，前臂撑地，肘在肩正下方。轻收腹，以前臂和下侧膝支撑，缓慢抬髋再放回。保持头颈与躯干对齐，避免耸肩。",
+      "region": "core",
+      "category": "strength",
+      "sourceId": "aaos-spine"
+    },
+    {
+      "id": "ex-seated-trunk-turn",
+      "name": "坐姿躯干旋转拉伸",
+      "instructions": "坐在垫上，双腿前伸。一侧膝弯曲，脚跨放在另一腿外侧，同侧手撑在身后。坐直，缓慢转向屈膝侧，感觉腰侧轻微牵拉后慢慢回正。两侧坐骨贴地，避免强扭。",
+      "region": "core",
+      "category": "stretch",
+      "sourceId": "aaos-spine"
+    },
+    {
+      "id": "ex-supine-serratus-reach",
+      "name": "仰卧前锯肌前伸",
+      "instructions": "仰卧，一臂伸直指向天花板。保持肘部伸直，手向上够，让同侧肩胛骨轻轻离开垫面，再慢慢落下。头和躯干留在垫上，肩部疼痛时停止。",
+      "region": "chest",
+      "category": "strength",
+      "also": [
+        "shoulder"
+      ],
+      "sourceId": "plymouth-serratus"
+    },
+    {
+      "id": "ex-table-lat-stretch",
+      "name": "扶桌背阔肌拉伸",
+      "instructions": "面对稳固的桌子站立，双臂向前伸，双手放在桌面。从髋部缓慢前倾，让胸口下沉，腋下至背部外侧略有牵拉时停住，缓慢起身。不要用力压肩。",
+      "region": "back",
+      "category": "stretch",
+      "sourceId": "ucsf-lat"
+    },
+    {
+      "id": "ex-bird-dog",
+      "name": "四点支撑对侧伸展（鸟狗式）",
+      "instructions": "双手在肩下、双膝在髋下撑地。轻收腹，一臂前伸至肩高，稳定后把对侧腿向后伸至髋高。保持背部平稳，慢慢收回，再换侧。避免塌腰或转髋。",
+      "region": "back",
+      "category": "strength",
+      "also": [
+        "core"
+      ],
+      "sourceId": "aaos-spine"
+    }
+  ]
+}

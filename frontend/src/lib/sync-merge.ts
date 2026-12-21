@@ -77,6 +77,7 @@
  * exercise, weigh-in or favourite the other device had removed meanwhile.
  */
 import { beatsWeight } from './exercises.ts'
+import { WELLNESS_FIELDS } from './wellness-fields.js'
 import { bestWeightForEntry } from './history.ts'
 import { convertStateUnit, convertBodyWeight } from './units.js'
 import { sanitizeAccent } from './accent.js'
@@ -503,7 +504,7 @@ const RESET_LISTS: Record<string, (x: Item) => unknown> = {
   workouts: workoutKey, routines: x => x?.id, customEx: x => x?.id, bodyweight: bodyweightKey,
   measurements: bodyweightKey, gymCards: x => x?.id, equipProfiles: x => x?.id, favEx: x => x,
 }
-const RESET_MAPS = ['exNotes', 'barWeights', 'exAliases', 'exShownName', 'programmes', 'bandEx', ...STAMPED_MAPS]
+const RESET_MAPS = ['exNotes', 'barWeights', 'exAliases', 'exShownName', 'programmes', 'bandEx', ...STAMPED_MAPS, ...WELLNESS_FIELDS]
 /** An entry's name in resetIds: a workout's id (or day and start), a weigh-in's day and time, … */
 export const entryKey = (field: string, x: Item): string => String(RESET_LISTS[field]!(x))
 // Per field, the most names a reset keeps — far more workouts than anyone logs, and a bound on
@@ -733,7 +734,7 @@ const OWN_MERGE = new Set<string>([
 // bandEx (lib/bands.js): which exercises use bands, per exercise like exNotes.
 // dayPlanIds (lib/day-pick.ts): a date's combined pick, per date like dayPlan, which one pick
 // writes in the same change, so both carry one stamp and the same copy wins both.
-const PER_KEY = new Set<string>(['week', 'dayPlan', 'dayPlanIds', 'exNotes', 'barWeights', 'exAliases', 'exShownName', 'programmes', 'modules', 'bandEx'])
+const PER_KEY = new Set<string>(['week', 'dayPlan', 'dayPlanIds', 'exNotes', 'barWeights', 'exAliases', 'exShownName', 'programmes', 'modules', 'bandEx', ...WELLNESS_FIELDS])
 // The order of the routines, as the list shows them, is a choice of its own (`edited.routineOrder`):
 // a reorder on one device was lost to the other's whole copy whenever that one was newer.
 export const ORDER_KEY = 'routineOrder'
@@ -961,7 +962,7 @@ export function mergeStates(a0: SyncDoc | null | undefined, b0: SyncDoc | null |
     if (kept) out.exWeights[id] = clone(kept)
     else delete out.exWeights[id]
   }
-  for (const f of ['exNotes', 'barWeights', 'exAliases', 'exShownName', 'programmes', 'modules', 'bandEx']) {
+  for (const f of ['exNotes', 'barWeights', 'exAliases', 'exShownName', 'programmes', 'modules', 'bandEx', ...WELLNESS_FIELDS]) {
     if (n[f] || o[f]) out[f] = clone({ ...(o[f] || {}), ...(n[f] || {}) })
   }
   // The plate-loading choices (lib/plates.js) are stamped the same way: an exercise's loading and
@@ -1289,7 +1290,8 @@ export function localExtras(local: SyncDoc | null | undefined, server: SyncDoc |
   const setup = ['gymCards', 'equipProfiles'].reduce((n, f) => n + list(local?.[f]).filter(x => x && x.id != null && !ids(f).has(x.id)).length, 0) +
     list(local?.measurements).filter(e => e && e.d != null && !measured.has(e.d)).length +
     Object.entries(isMap(local?.dayNotes) ? local.dayNotes : {}).filter(([k, v]) => readNote(v) && !readNote(server?.dayNotes?.[k])).length +
-    keysNew('week') + keysNew('dayPlan') + keysNew('dayPlanIds') + keysNew('exNotes') + keysNew('exAliases') + keysNew('exShownName') + keysNew('programmes')
+    keysNew('week') + keysNew('dayPlan') + keysNew('dayPlanIds') + keysNew('exNotes') + keysNew('exAliases') + keysNew('exShownName') + keysNew('programmes') +
+    WELLNESS_FIELDS.reduce((count, f) => count + keysNew(f), 0)
   return {
     workouts: list(local?.workouts).filter(w => !have.has(workoutKey(w))).length,
     bodyweight: list(local?.bodyweight).filter(e => e && e.d != null && (!days.has(e.d) || differs(e, days.get(e.d)!))).length,

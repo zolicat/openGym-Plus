@@ -1,0 +1,107 @@
+.anatomy {
+  display: grid; min-width: 0; padding: 11px; gap: 10px;
+  background: var(--og-panel); border: 1px solid var(--og-line); border-radius: var(--og-radius);
+}
+.anatomy-layer, .anatomy-views, .anatomy-switch {
+  display: grid; grid-auto-columns: minmax(0,1fr); grid-auto-flow: column; gap: 3px;
+}
+.anatomy button, .anatomy-switch button {
+  min-height: 42px; padding: 4px; font-size: 14px; font-weight: 550; color: var(--label-2);
+  background: var(--surface-2); border: 1px solid var(--og-line); border-radius: 4px;
+  box-shadow: inset 0 1px var(--og-key-top), 0 1px 1px #0002;
+}
+.anatomy :is(.anatomy-layer,.anatomy-views) button::before {
+  content: ''; display: inline-block; width: 6px; height: 6px; margin-inline-end: 7px; vertical-align: 2px;
+  border-radius: 50%; background: var(--og-rule);
+}
+.anatomy button[aria-pressed=true], .anatomy-switch button[aria-pressed=true] {
+  background: var(--og-well); box-shadow: inset 0 1px 1px #0002; color: var(--label);
+}
+.anatomy :is(.anatomy-layer,.anatomy-views) button[aria-pressed=true]::before { background: var(--acc) }
+.anatomy-switch button { min-height: 46px }
+.anatomy-switch button[aria-pressed=true] { border-bottom: 2px solid var(--acc) }
+.anatomy-switch b { font: 600 .89rem var(--og-mono); padding-inline-start: 4px }
+.anatomy-switch button[aria-pressed=true] b { color: var(--acc-ink) }
+.anatomy-viewport {
+  position: relative; width: 100%; min-height: 0; height: clamp(310px, 45vh, 510px);
+  isolation: isolate; background: var(--og-well); overflow: hidden; outline: 1px solid var(--og-line); border-radius: 2px;
+}
+.anatomy-viewport::before, .anatomy-viewport::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+}
+.anatomy-viewport::before {
+  background-image: linear-gradient(to bottom, var(--og-rule) 1px, transparent 1px),
+    linear-gradient(to right, var(--og-rule) 1px, transparent 1px);
+  background-position: center; background-size: 28px 28px; opacity: .13;
+}
+.anatomy-viewport::after {
+  --v: repeating-linear-gradient(to bottom, var(--og-rule) 0 1px, transparent 1px 7px);
+  --vl: repeating-linear-gradient(to bottom, var(--og-rule) 0 1px, transparent 1px 28px);
+  --h: repeating-linear-gradient(to right, var(--og-rule) 0 1px, transparent 1px 7px);
+  background: var(--v) left center / 4px 100%, var(--vl) left center / 9px 100%,
+    var(--v) right center / 4px 100%, var(--vl) right center / 9px 100%,
+    var(--h) center bottom / 100% 4px, var(--h) center top / 100% 4px;
+  background-repeat: no-repeat; opacity: .8;
+}
+.anatomy-viewport canvas {
+  width: 100%; height: 100%; position: relative; display: block; touch-action: pan-y pinch-zoom;
+  cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.anatomy-viewport:not([data-zoom="1"]) canvas { touch-action: none }
+.anatomy-viewport canvas:active { cursor: grabbing !important }
+.anatomy .anatomy-zoom {
+  position: absolute; bottom: 11px; right: 12px; padding: 0 9px; min-height: 38px;
+  color: var(--label); font: 600 .82rem var(--og-mono); background: var(--og-panel);
+}
+.anatomy-zoom b { color: var(--acc-ink) }
+.anatomy .anatomy-jump, .anatomy-results .anatomy-return { display: none }
+@media (max-width: 740px) {
+  .anatomy .anatomy-jump {
+    display: block; padding: 0 9px; min-height: 40px; color: var(--acc-ink);
+    font-size: .8rem; background: var(--og-panel);
+  }
+  .anatomy-viewport .anatomy-jump { position: absolute; bottom: 11px; left: 12px }
+  .anatomy-results .anatomy-return { display: flex }
+  .og-model, .anatomy-results { scroll-margin-top: calc(12px + var(--sat, 0px)) }
+}
+.anatomy-pointer {
+  position: absolute; left: var(--x); right: 12px; height: 1px; background: var(--acc-ink);
+  pointer-events: none; color: var(--acc-ink);
+}
+.anatomy-pointer::before {
+  content:''; position: absolute; width: 6px; height: 6px; top: -4px; left: -4px;
+  background: var(--og-well); border-radius: 50%; border: 1px solid var(--label);
+}
+.anatomy-pointer span {
+  position: absolute; right: 0; bottom: 1px; font-size: .75rem; font-weight: 640;
+  padding: 2px 4px; background: var(--og-well); white-space: nowrap;
+}
+.anatomy-pointer[data-left=true] { left: 12px; right: calc(100% - var(--x)) }
+.anatomy-pointer[data-left=true]::before { left: auto; right: -4px }
+.anatomy-pointer[data-left=true] span { right: auto; left: 0 }
+.anatomy .anatomy-guide { margin: 0; line-height: 1.4; font-size: 12px; text-align: center; color: var(--label-2) }
+.anatomy-choice {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--og-line); gap: 8px; font-size: 14px; padding: 6px 3px 0; margin-bottom: -5px;
+}
+.anatomy .anatomy-choice select {
+  width: auto; margin: 0; background: transparent; font: inherit; font-size: 16px; padding: 0 4px;
+  max-width: 68%; min-height: 42px; border: none; color: var(--acc-ink); appearance: auto; text-align: right;
+}
+.anatomy-choice option { background: var(--surface); color: var(--label) }
+.anatomy-fallback > p { font-size: 14px; color: var(--label-2) }
+.anatomy-fallback > div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+.anatomy-fallback button[aria-pressed=true] { color: var(--acc-ink); box-shadow: 0 0 0 1px inset }
+@media (max-height: 680px) {
+  .anatomy-viewport { height: 285px }
+  .anatomy { gap: 7px }
+}
+
+
+.anatomy-credit { border-top: 1px solid var(--og-line); color: var(--label-2); font-size: 12px; line-height: 1.55 }
+.anatomy-credit summary { padding: 10px 4px 0; cursor: pointer }
+.anatomy-credit p { margin: 7px 4px 0; overflow-wrap: anywhere }
+[data-theme=light] .anatomy-viewport { background-color: #eee8d9 }
+[data-theme=light] .anatomy-pointer span { background-color: #f6f0e2 }
+[data-theme=light] .anatomy-viewport::before { opacity: .17 }
+

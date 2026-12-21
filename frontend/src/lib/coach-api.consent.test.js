@@ -4,6 +4,7 @@
 // coach-api.js and coach-consent.js; the sheet itself is a stand-in that answers as told, and
 // no request ever leaves (api.js, the phone's pipeline and the demo are all fakes).
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { isoOf } from './format.ts'
 
 const mocks = vi.hoisted(() => ({
   DEMO: false, MOBILE: false, coachLocal: null, S: { coach: {} },
@@ -12,6 +13,8 @@ const mocks = vi.hoisted(() => ({
 }))
 vi.mock('./demo.js', () => ({ get DEMO() { return mocks.DEMO }, DEMO_SEEDED: 'gym_demo_seeded_v1', REPO: '' }))
 vi.mock('./mobile.js', () => ({ get MOBILE() { return mocks.MOBILE }, readJsonFile: async () => null, writeJsonFile: async () => {} }))
+vi.mock('./health-sync.js', () => ({ loadHealth: vi.fn(), healthStatus: vi.fn() }))
+vi.mock('./routine-library.js', () => ({ routineHits: () => [] }))
 vi.mock('./api.js', () => ({
   api: vi.fn(async path => (path === '/api/coach/disclosure' ? mocks.disclosure : { job: { id: 'j1' } })),
 }))
@@ -22,6 +25,7 @@ vi.mock('./coach-local.js', () => ({
   setNotifier: vi.fn(),
   localDisclosure: vi.fn(async () => mocks.disclosure),
   localReview: vi.fn(async () => ({ job: { id: 'local-1' } })),
+  localAsk: vi.fn(async () => ({ job: { id: 'local-2' } })),
 }))
 vi.mock('./coach-demo.js', () => ({
   demoDisclosure: vi.fn(() => ({ provider: 'demo' })),
@@ -32,7 +36,8 @@ const { api } = await import('./api.js')
 const { askAiConsent } = await import('../components/CoachConsentSheet.jsx')
 const local = await import('./coach-local.js')
 const demo = await import('./coach-demo.js')
-const { requestReview, requestPlan, refinePlan, requestDebrief, isDeclined, agreeCadence, recheckCadence } = await import('./coach-api.js')
+const { requestReview, askCoach, requestPlan, refinePlan, requestDebrief, isDeclined, agreeCadence, recheckCadence } = await import('./coach-api.js')
+const { loadHealth, healthStatus } = await import('./health-sync.js')
 const { aiConsents, withdrawAi, _resetAiConsent } = await import('./coach-consent.js')
 
 const jobCalls = () => vi.mocked(api).mock.calls.filter(([p]) => p !== '/api/coach/disclosure')
@@ -130,6 +135,70 @@ describe('the phone with its own key', () => {
     mocks.answer = false
     await expect(requestReview('')).rejects.toMatchObject({ code: 'declined' })
     expect(local.localReview).not.toHaveBeenCalled()
+  })
+})
+
+describe.each(['server', 'byok'])('phone vitals for %s', mode => {
+  const vitals = { days: { [isoOf(new Date())]: { sleepMin: 445, steps: 4021 } } }
+  beforeEach(() => {
+    mocks.MOBILE = true
+    mocks.coachLocal = { mode, provider: 'openai' }
+    mocks.S = { coach: { share: { health: true } } }
+    loadHealth.mockResolvedValue({ on: false, readVitals: true, vitals })
+    healthStatus.mockResolvedValue({ status: 'available', platform: 'android', granted: false, read: { vitals: true, steps: true } })
+  })
+
+  const sent = async job => {
+    await job('test')
+    if (mode === 'server') return JSON.parse(jobCalls().at(-1)[1].body).vitals
+    return job === requestReview ? local.localReview.mock.calls.at(-1)[2] : local.localAsk.mock.calls.at(-1)[3]
+  }
+
+  it('uses only currently authorized fields in both chat and reviews, regardless of workout writes', async () => {
+    for (const job of [requestReview, askCoach]) {
+      expect(await sent(job)).toMatchObject({ sleep: null, steps: { v: 4021 } })
+    }
+    loadHealth.mockResolvedValue({ on: true, readVitals: false, vitals })
+    for (const job of [requestReview, askCoach]) expect(await sent(job)).toBeNull()
+  })
+
+  it('withholds retained data when access is revoked or unavailable', async () => {
+    healthStatus.mockResolvedValue({ status: 'available', platform: 'android', read: { vitals: false } })
+    expect(await sent(requestReview)).toBeNull()
+    healthStatus.mockRejectedValueOnce(new Error('unavailable'))
+    expect(await sent(askCoach)).toBeNull()
+  })
+
+  it('honors a switch turned off while checking Android permissions', async () => {
+    const allowed = { status: 'available', platform: 'android', read: { vitals: true, steps: true } }
+    healthStatus.mockImplementationOnce(async () => {
+      mocks.S.coach.share.health = false
+      return allowed
+    })
+    expect(await sent(requestReview)).toBeNull()
+    mocks.S.coach.share.health = true
+    healthStatus.mockImplementationOnce(async () => {
+      loadHealth.mockResolvedValue({ readVitals: false, vitals })
+      return allowed
+    })
+    expect(await sent(askCoach)).toBeNull()
+  })
+
+  it('does not touch the cache without provider consent, sharing and enabled modules', async () => {
+    mocks.answer = false
+    await expect(requestReview('')).rejects.toMatchObject({ code: 'declined' })
+    expect(jobCalls()).toHaveLength(0)
+    expect(local.localReview).not.toHaveBeenCalled()
+    mocks.answer = true
+    mocks.S.coach.share.health = false
+    expect(await sent(requestReview)).toBeNull()
+    mocks.S.coach.share.health = true
+    for (const id of ['coach', 'health']) {
+      mocks.S.modules = { [id]: false }
+      expect(await sent(askCoach)).toBeNull()
+    }
+    expect(loadHealth).not.toHaveBeenCalled()
+    expect(healthStatus).not.toHaveBeenCalled()
   })
 })
 

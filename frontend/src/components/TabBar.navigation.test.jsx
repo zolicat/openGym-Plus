@@ -35,6 +35,14 @@ const tap = async label => {
 const go = async to => { await act(async () => router.navigate(to)) }
 
 describe('root tab history', () => {
+  it('keeps Home highlighted while exploring wellness and returns to the dashboard', async () => {
+    await go('/wellness?tab=anatomy')
+    expect(host.querySelector('[data-tour="tab-home"]').classList.contains('on')).toBe(true)
+    await tap('Home')
+    expect(router.state.location.pathname).toBe('/home')
+    expect(router.state.location.search).toBe('')
+  })
+
   it('does not accumulate a back stack when switching tabs repeatedly', async () => {
     for (let i = 0; i < 3; i++) {
       for (const label of ['Plan', 'Stats', 'Exercises', 'Home']) await tap(label)

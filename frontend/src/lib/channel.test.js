@@ -25,6 +25,23 @@ beforeEach(() => {
 })
 
 describe('install channel', () => {
+  it('keeps the Wellness scanner and cannot install upstream APKs', async () => {
+    h.answer = { channel: 'wellness' }
+    const { getChannel, selfUpdates, nativeScanner, initBuildCaps } = await import('./channel.js')
+    expect(await getChannel()).toBe('wellness')
+    const { wellnessBuild } = await import('./build-caps.js')
+    expect(await initBuildCaps()).toBe(false)
+    expect(wellnessBuild()).toBe(true)
+    expect(await selfUpdates()).toBe(false)
+    expect(await nativeScanner()).toBe(true)
+    const { readFileSync } = await import('node:fs')
+    const app = new URL('../../android/app/', import.meta.url)
+    const read = path => readFileSync(new URL(path, app), 'utf8')
+    expect(read('build.gradle')).toContain('buildConfigField "String", "CHANNEL", \'"wellness"\'')
+    expect(read('src/sideload/AndroidManifest.xml')).toMatch(/android\.permission\.REQUEST_INSTALL_PACKAGES"\s+tools:node="remove"/)
+    expect(read('src/sideload/java/ch/duartesantos/opengym/FlavorPlugins.java')).not.toContain('InstallPlugin')
+  })
+
   it('the APK from GitHub updates itself', async () => {
     const { getChannel, selfUpdates } = await import('./channel.js')
     expect(await getChannel()).toBe('sideload')

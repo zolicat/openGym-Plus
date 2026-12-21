@@ -19,16 +19,16 @@
 /* ---------------------------------------------------------------- tokens -- */
 :root {
   /* surfaces — dark is the default */
-  --bg:        #000000;
-  --bg-el:     #0e0e10;   /* elevated backdrop (sheets, bars) */
-  --surface:   #1c1c1e;   /* card / grouped-list fill */
-  --surface-2: #2c2c2e;   /* pressed + nested fill */
-  --surface-3: #3a3a3c;   /* controls (segmented track, switch off) */
+  --bg:        #0c0e10;
+  --bg-el:     #121518;   /* elevated backdrop (sheets, bars) */
+  --surface:   #191d20;   /* card / grouped-list fill */
+  --surface-2: #242a2e;   /* pressed + nested fill */
+  --surface-3: #323a40;   /* controls (segmented track, switch off) */
   /* Things that float over the page (the tour bubble, a dialog, the rest timer, a chart's tooltip,
      the back-to-top button): one step lighter than a card and edged with a hairline of light, so
      in the dark theme they read as lifted rather than as one more card under a shadow you cannot
      see on black (redesign 1.4.5, P11). In the light theme white with the shadow does that. */
-  --surface-raised: #2c2c2e;
+  --surface-raised: #272d31;
   --raised-line: rgba(255,255,255,.09);
 
   /* text */
@@ -113,11 +113,11 @@
 }
 
 :root[data-theme="light"] {
-  --bg:        #f2f2f7;
+  --bg:        #f2f4f6;
   --bg-el:     #f7f7fa;
   --surface:   #ffffff;
-  --surface-2: #ececef;
-  --surface-3: #e3e3e8;
+  --surface-2: #edf0f2;
+  --surface-3: #e1e5e9;
   --surface-raised: #ffffff;
   --raised-line: rgba(60,60,67,.10);
 
@@ -771,7 +771,7 @@ h4.sec{
    the alpha doubled up and the icon read as a stack of loose layers. Carrying the
    fade on the <svg> instead of in the stroke colour flattens the icon first and
    fades it as one shape — and it does that for every icon, not just this one. */
-#tabbar button .icn{font-size:1.5625rem;--icon-stroke:1.65;color:var(--label)}
+#tabbar button .icn{font-size:1.45rem;--icon-stroke:1.75;color:inherit}
 #tabbar button.on{color:var(--acc-ink)}
 #tabbar button.on .icn{--icon-stroke:2;color:inherit;opacity:1}
 /* A connection problem while the banner is switched off (Settings → Show connection status):
@@ -782,11 +782,12 @@ h4.sec{
   background:var(--orange);box-shadow:0 0 0 2px var(--bg-el);pointer-events:none;
 }
 .iconbtn .tab-dot{top:5px;right:5px;box-shadow:0 0 0 2px var(--bg)}
-#tabbar button.start{margin-top:-24px}
+#tabbar button.start{margin-top:-18px}
 #tabbar button.start .cir{
-  width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--on-acc);
+  width:50px;height:50px;border-radius:18px;background:var(--acc);color:var(--on-acc);
   display:flex;align-items:center;justify-content:center;position:relative;
-  box-shadow:0 6px 18px -4px var(--acc);box-shadow:0 6px 18px -4px color-mix(in srgb,var(--acc) 55%,transparent);
+  box-shadow:0 3px 15px -3px #0002;
+  box-shadow:0 3px 15px -3px color-mix(in srgb,var(--acc) 23%,transparent);
   transition:transform var(--fast) var(--ease);
 }
 #tabbar button.start:active .cir{transform:scale(.93)}

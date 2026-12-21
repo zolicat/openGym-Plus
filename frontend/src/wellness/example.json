@@ -1,0 +1,15 @@
+{
+  "format": "openGym-wellness/1",
+  "name": "资料包示例 · 导入后可编辑",
+  "foods": [
+    { "id": "sample-rice", "name": "熟米饭（示例）", "kcal": 130, "protein": 2.69, "carbs": 28.17, "fat": 0.28 }
+  ],
+  "moves": [
+    { "id": "move-awareness", "name": "准备与观察", "category": "other", "region": "core", "instructions": "选择舒适的姿势，自然呼吸，观察身体感受。练习结束后手动点击完成。" }
+  ],
+  "plans": [
+    { "id": "plan-awareness", "name": "操作示例", "steps": [
+      { "moveId": "move-awareness", "sets": 1, "reps": 1, "seconds": 0, "rest": 0 }
+    ] }
+  ]
+}

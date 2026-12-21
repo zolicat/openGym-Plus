@@ -671,6 +671,11 @@ public class HealthConnectPlugin extends Plugin {
         // Vitals (v1.4.5): on when any of its four was granted.
         r.put("vitals", granted.contains(READ_SLEEP) || granted.contains(READ_RESTING_HR)
                 || granted.contains(READ_HRV) || granted.contains(READ_STEPS));
+        // Old readings survive a partial revocation. Report each current grant for cached values.
+        r.put("sleep", granted.contains(READ_SLEEP));
+        r.put("restingHeartRate", granted.contains(READ_RESTING_HR));
+        r.put("hrv", granted.contains(READ_HRV));
+        r.put("steps", granted.contains(READ_STEPS));
         r.put("exercise", granted.contains(READ_EXERCISE));
         return r;
     }

@@ -101,6 +101,20 @@ describe('Santa and his reindeer', () => {
     expect(host.querySelector('.xm-flight')).toBeNull()           // one pass, then gone
   })
 
+  it('can show the first snowfall and flight together without reusing a React key', async () => {
+    timers()
+    const m = await load()
+    m._resetFlightForTests()
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    try {
+      render(<m.Layer hidden={false} fresh />)
+      act(() => { vi.advanceTimersByTime(11000) })
+      expect(host.querySelector('.xm-flight')).not.toBeNull()
+      expect(host.querySelector('.xm-snowfall')).not.toBeNull()
+      expect(error.mock.calls.flat().join(' ')).not.toMatch(/same key/)
+    } finally { error.mockRestore() }
+  })
+
   it('a touch anywhere and he steps aside at once', async () => {
     timers()
     const m = await load()

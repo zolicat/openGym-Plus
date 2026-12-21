@@ -14,6 +14,7 @@ import { initHealthSync, syncHealth, readHealth } from '../lib/health-sync.js'
 import { refillIfComplete } from '../lib/rotation.js'
 import { liftLegacy } from '../lib/sync-legacy.js'
 import { markPutBack } from '../lib/gym-marker.ts'
+import { WELLNESS_FIELDS } from '../lib/wellness-fields.js'
 import { mergeStates, localExtras, stampChange, highestStamp, stampRestore, stampReplace, inUnitOf, keepReset, resetIdsOf, mergeResetIds, entryKey } from '../lib/sync-merge.ts'
 import { convertStateUnit } from '../lib/units.js'
 import { pendingRefCount, settleMedia, loadPending } from '../lib/media-owed.js'
@@ -84,11 +85,12 @@ function logoutOwed(on) {
 const MIRROR_OWNER_FILE = 'opengym-state-owner.json'
 const CHECK_MIN_MS = 3000    // rev checks closer together than this are the same event (focus + visibility)
 const POLL_MS = 30000        // while the app is open and signed in, ask the server for its revision this often
-const AUTO_BACKUP_SOON_MS = 2000   // several photos picked at once make one backup
+const AUTO_BACKUP_SOON_MS = 2000   // batch nearby journal and media edits into one backup
 // Whether `next` has a workout photo or video that `prev` had on none of its workouts.
 const workoutMediaHashes = S => (Array.isArray(S?.workouts) ? S.workouts : [])
   .flatMap(w => (Array.isArray(w?.media) ? w.media.map(m => m?.hash).filter(h => typeof h === 'string' && h) : []))
 const gainedWorkoutMedia = (prev, next) => {
+  if (prev.workouts === next.workouts) return false
   const had = new Set(workoutMediaHashes(prev))
   return workoutMediaHashes(next).some(h => !had.has(h))
 }
@@ -388,7 +390,48 @@ function loadState() {
 // weigh-ins and custom exercises. A custom exercise is all a new guest may have made — with its
 // photo or video, which the server counts as unreferenced until the state that names it lands —
 // so a profile created from such a copy takes it at once, like one holding a workout.
-const hasData = st => !!((st.workouts || []).length || (st.routines || []).length || (st.bodyweight || []).length || (st.customEx || []).length || (st.measurements || []).length || Object.values(st.exAliases || {}).some(v => Array.isArray(v) && v.length))
+const hasData = st => !!((st.workouts || []).length || (st.routines || []).length || (st.bodyweight || []).length || (st.customEx || []).length || (st.measurements || []).length || Object.values(st.exAliases || {}).some(v => Array.isArray(v) && v.length) ||
+  WELLNESS_FIELDS.some(f => Object.keys(st[f] || {}).length))
+
+// Backups can round-trip through a server that reorders object keys.
+function sameJournalValue(a, b) {
+  if (a === b) return true
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false
+  const keys = Object.keys(a)
+  return keys.length === Object.keys(b).length && keys.every(k => Object.hasOwn(b, k) && sameJournalValue(a[k], b[k]))
+}
+
+function addedOrEditedJournal(before, after) {
+  for (const field of WELLNESS_FIELDS) {
+    if (!after[field] || after[field] === before[field]) continue
+    for (const id of Object.keys(after[field])) {
+      if (!sameJournalValue(after[field][id], before[field]?.[id])) return true
+    }
+  }
+  return false
+}
+
+function journalConflicts(backup, ...copies) {
+  let wellness = 0, wellnessChanged = 0
+  for (const field of WELLNESS_FIELDS) {
+    const saved = backup?.[field] || {}
+    const counted = new Set()
+    for (const copy of copies) {
+      const entries = copy?.[field]
+      if (!entries || entries === saved) continue
+      for (const id of Object.keys(entries)) {
+        if (counted.has(id)) continue
+        if (Object.hasOwn(saved, id)) {
+          if (sameJournalValue(entries[id], saved[id])) continue
+          wellnessChanged++
+        }
+        counted.add(id)
+      }
+    }
+    wellness += counted.size
+  }
+  return { wellness, wellnessChanged }
+}
 
 // Decide whether a pulled account state may replace the local saved state. A local active workout
 // is deliberately carried forward: the server stores completed/saved state, while the in-progress
@@ -423,7 +466,22 @@ export const useStore = create((set, get) => {
   let lastCheck = 0
   let pollTm = null
   let offlineChanges = false   // a push failed for lack of network — the next one that lands says so
-  let backupTm = null      // phone: the auto-backup after workout media changed, on its debounce
+  let backupTm = null, backupStart = null
+  const cancelBackup = () => {
+    if (!backupStart) return
+    clearTimeout(backupTm)
+    backupTm = backupStart = null
+  }
+  // Copy-on-read can change a journal's identity without an edit. Inspect touched maps only
+  // once per batch and leave the day's backup intact when a change only removed entries.
+  const flushBackup = () => {
+    if (!backupStart) return
+    const { before, session } = backupStart
+    cancelBackup()
+    const { S } = get()
+    if (sandbox || !S.autoBackup || !isCurrent(session)) return
+    if (addedOrEditedJournal(before, S) || gainedWorkoutMedia(before, S)) get().autoBackupNow()
+  }
   let adoptHold = false    // a sign-in's adoption has not decided yet: no pull, no push (ADOPT_KEY)
   let adopting = null      // the adoptProfile in flight
   let rejoined = false     // the account signing in is the one this copy already belongs to (setUser)
@@ -611,6 +669,7 @@ export const useStore = create((set, get) => {
   // Another account, or another server: what was armed for the previous one goes too.
   const newSession = () => {
     openSession()
+    cancelBackup()
     clearTimeout(pushTm)
     pushTm = null
     pushPending = false
@@ -972,6 +1031,11 @@ export const useStore = create((set, get) => {
   // kills the app.
   const flush = () => {
     if (MOBILE && saveTm) nativePersist(true)
+    // Give the private mirror priority when both writes are pending at suspension.
+    if (backupTm) {
+      const pending = backupStart
+      mirrorQ.then(() => { if (pending === backupStart) flushBackup() })
+    }
     if (pushTm) {
       clearTimeout(pushTm)
       pushTm = null
@@ -1511,6 +1575,15 @@ export const useStore = create((set, get) => {
       later[f] = xs.filter(x => !had.has(entryKey(f, x)))
       if (later[f].length) any = true
     }
+    for (const f of WELLNESS_FIELDS) {
+      // An older sign-in marker has no journal ids. Never assume its guest records are new.
+      if (!Array.isArray(pre?.[f]) || !S[f]) continue
+      const had = new Set(pre[f])
+      const entries = Object.entries(S[f])
+      before[f] = Object.fromEntries(entries.filter(([id]) => had.has(id)))
+      const added = entries.filter(([id]) => !had.has(id))
+      if (added.length) { later[f] = Object.fromEntries(added); any = true }
+    }
     if (!any) return { before, later: null }
     const used = new Set(later.workouts.flatMap(w => (Array.isArray(w?.entries) ? w.entries : []).map(e => e?.id)))
     later.customEx = [...later.customEx, ...before.customEx.filter(c => used.has(c.id))]
@@ -1518,7 +1591,10 @@ export const useStore = create((set, get) => {
   }
   const preOf = S => {
     const ids = resetIdsOf(S)
-    return Object.fromEntries(ADOPT_FIELDS.map(f => [f, ids[f] || []]))
+    return Object.fromEntries([
+      ...ADOPT_FIELDS.map(f => [f, ids[f] || []]),
+      ...WELLNESS_FIELDS.map(f => [f, Object.keys(S[f] || {})]),
+    ])
   }
 
   // The file mirror is the durable copy: WebView storage can be evicted while the files
@@ -1581,6 +1657,7 @@ export const useStore = create((set, get) => {
     tourSandbox: false,
     enterTourSandbox(mut) {
       if (sandbox) return
+      flushBackup()
       // A change still waiting in the debounce goes once the tour hands the real copy back.
       sandbox = { real: get().S, owesPush: !!pushTm }
       clearTimeout(pushTm)
@@ -1641,12 +1718,13 @@ export const useStore = create((set, get) => {
       S._ts = stampChange(prev, S, now)
       if (prevJson !== null && JSON.stringify(prev) !== prevJson) throw new Error('update(): the previous state was changed in place')
       persist(S, push)
-      // A photo or video added to a workout is a change worth the day's backup too: the one
-      // finishing wrote went before the finish screen's pictures (autoBackupNow). Not a removal,
-      // nor a workout deleted: the day's copy then still holds what was taken off, as a backup should.
-      if (MOBILE && S.autoBackup && gainedWorkoutMedia(prev, S)) {
-        clearTimeout(backupTm)
-        backupTm = setTimeout(() => { backupTm = null; get().autoBackupNow() }, AUTO_BACKUP_SOON_MS)
+      if (MOBILE && !sandbox) {
+        if (!S.autoBackup) cancelBackup()
+        else if (prev.workouts !== S.workouts || WELLNESS_FIELDS.some(field => prev[field] !== S[field])) {
+          backupStart ??= { before: prev, session: currentSession() }
+          clearTimeout(backupTm)
+          backupTm = setTimeout(flushBackup, AUTO_BACKUP_SOON_MS)
+        }
       }
     },
     // An edit of a saved workout (lib/session-edit.js) is saved or dropped like any other change:
@@ -1706,35 +1784,32 @@ export const useStore = create((set, get) => {
         persist(Object.assign(clone(now), { resetIds: ids }), true)
       }).catch(() => {})
     },
-    // Before a backup replaces this copy (Settings → Import): the workouts the server holds that the
-    // backup does not — logged since it was made, or on another device meanwhile. The import is a
-    // deliberate replace and deletes them from the profile; the confirm says so and offers to merge
-    // them in instead (importBackup). null when there are none, when nobody is signed in, or when
-    // the server cannot be asked — the replace then goes as it always has.
+    // The import dialog distinguishes missing records from edits to a journal entry with
+    // the same key. Both merge and replace take the backup's value for that entry.
     async importConflict(backup) {
-      // No account (a phone in local mode, a guest): this copy is the only one there is, so the
-      // workouts it holds that the backup lacks are asked about the same way, never just replaced.
-      if (!get().user) {
-        const key = w => entryKey('workouts', w)
-        const inBackup = new Set((Array.isArray(backup?.workouts) ? backup.workouts : []).filter(Boolean).map(key))
+      const key = w => entryKey('workouts', w)
+      const inBackup = new Set((Array.isArray(backup?.workouts) ? backup.workouts : []).filter(Boolean).map(key))
+      const deviceConflict = (rev = null) => {
         const here = (get().S.workouts || []).filter(w => w && !inBackup.has(key(w))).length
-        return here ? { workouts: here, state: get().S, rev: null, device: true } : null
+        const journal = journalConflicts(backup, get().S)
+        return here || journal.wellness ? { workouts: here, ...journal, state: get().S, rev, device: true } : null
       }
+      if (!get().user) return deviceConflict()
       let res
       const tok = currentSession()
-      try { res = await api('/api/data') } catch { return null }
+      try { res = await api('/api/data') } catch { return isCurrent(tok) ? deviceConflict() : null }
       if (!isCurrent(tok)) return null
       const state = res?.state
       importRead = { uid: get().user?.id, state: state || null, rev: res?.rev ?? null }
-      if (!state) return null
-      const key = w => entryKey('workouts', w)
-      const inBackup = new Set((Array.isArray(backup?.workouts) ? backup.workouts : []).filter(Boolean).map(key))
+      if (!state) return deviceConflict(res?.rev)
       const server = (Array.isArray(state.workouts) ? state.workouts : []).filter(Boolean)
       const onServer = new Set(server.map(key))
       const workouts = server.filter(w => !inBackup.has(key(w))).length
       // This device's own workouts the server has not received yet go the same way, and count too.
       const mine = owes() ? (get().S.workouts || []).filter(w => w && !inBackup.has(key(w)) && !onServer.has(key(w))).length : 0
-      return workouts + mine ? { workouts: workouts + mine, state, rev: res.rev, local: mine > 0 || owes() } : null
+      const local = owes()
+      const journal = journalConflicts(backup, state, local ? get().S : null)
+      return workouts + mine || journal.wellness ? { workouts: workouts + mine, ...journal, state, rev: res.rev, local } : null
     },
     // A backup in place of this copy. With `mergeWith` — importConflict's answer — the server's copy
     // is merged in instead of replaced (with this device's changes not yet on it, when there are
@@ -1806,7 +1881,10 @@ export const useStore = create((set, get) => {
     // setting off; the private file mirror (nativePersist, above) already covers every change.
     autoBackupNow() {
       const S = get().S
-      if (MOBILE && S.autoBackup) writeAutoBackup(S)
+      if (MOBILE && !sandbox && S.autoBackup) {
+        cancelBackup()
+        writeAutoBackup(S)
+      }
     },
 
     isGuest: () => localStorage.getItem('gym_guest') === '1',

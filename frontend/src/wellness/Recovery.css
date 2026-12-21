@@ -1,0 +1,96 @@
+.rc-journal.og-panel {
+  gap: 12px;
+  background: var(--og-panel, var(--surface));
+  font-variant-numeric: tabular-nums;
+}
+.rc-journal button, .rc-empty, .rc-metrics .og-pair > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.rc-journal > strong {
+  border-inline-start: 3px solid var(--og-tint);
+  padding-inline-start: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.rc-empty { font-size: 15px; gap: 16px; padding-block: 6px }
+.rc-empty svg { color: var(--og-muted); flex-shrink: 0 }
+.rc-metrics:empty { display: none }
+.rc-metrics .og-pair {
+  align-items: center;
+  gap: 4px;
+  padding-block: 8px;
+  font-size: 14px;
+  color: var(--og-muted,var(--label-2));
+  border-top: 1px solid var(--og-line,var(--sep));
+}
+.rc-metrics svg { color: var(--og-muted) }
+.rc-metrics b {
+  display: inline-grid;
+  grid-template-columns: auto 3.1em;
+  align-items: baseline;
+  text-align: right;
+  font-size: 21px;
+  font-weight: 650;
+  color: var(--label);
+  line-height: 1.4;
+}
+.rc-metrics small { font-size: 13px; font-weight: 500; text-align: start; padding-inline-start: 10px }
+.rc-note { font-size: 14px; white-space: pre-line; padding-inline-start: 12px; border-inline-start: 2px solid var(--acc-line) }
+.rc-journal .og-soft.rc-delete { background: none; color: var(--og-muted,var(--label-2)); padding-inline: 0; justify-self: start }
+.rc-journal .og-line .rc-delete { color: var(--og-tint) }
+.rc-edit .og-panel { gap: 12px }
+.rc-edit .og-panel input { text-align: end }
+.rc-edit .og-panel label { gap: 4px; font-size: 14px }
+.rc-edit .og-panel label :is(input, select) { min-width: 0; width: 50%; padding-inline: 9px; font-variant-numeric: tabular-nums }
+.rc .og-numbers { gap: 0; grid-template-columns: repeat(3,minmax(0,1fr)) }
+.rc .og-numbers span {
+  padding: 8px 3px;
+  text-align: center;
+  border-radius: 0;
+  background: var(--bg-el);
+}
+.rc .og-numbers span + span { border-inline-start: 1px solid var(--og-line,var(--sep)) }
+.rc .og-numbers b { font-size: clamp(14px,4vw,18px); margin-top: 3px; font-weight: 650 }
+.rc-trend .og-chart {
+  gap: 0;
+  margin-inline: -5px;
+  font-variant-numeric: tabular-nums;
+}
+.rc-trend .og-chart b { display: block; line-height: 1.4; white-space: nowrap; font-size: clamp(11px, 3.3vw, 13px) }
+.rc-trend .og-chart span {
+  height: 97px;
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+  background: none;
+  border-block: 1px solid var(--og-line);
+  justify-content: center;
+  position: relative;
+}
+.rc-trend .og-chart span::before {
+  content: '';
+  position: absolute;
+  inset: 24px 0 auto;
+  height: 1px;
+  color: var(--og-line);
+  background: currentColor;
+  box-shadow: 0 24px currentColor, 0 48px currentColor;
+}
+.rc-trend .og-chart [data-measured=false] b { color: var(--og-muted); font-weight: 450 }
+.rc-trend .og-chart [data-measured=false] i { display: none }
+.rc-trend .og-chart small { white-space: nowrap }
+.rc-trend .og-chart i {
+  position: relative;
+  width: 40%;
+  max-width: 22px;
+  background: var(--og-muted);
+}
+.rc-trend .og-chart > :last-child i { background: var(--og-tint) }
+.rc-trend .og-chart [data-zero=true] i { outline: 1px solid var(--og-muted) }
+@media (max-width: 360px) {
+  .rc-edit .og-panel label { font-size: 13px }
+  .rc-trend .og-chart { font-size: 11px }
+}

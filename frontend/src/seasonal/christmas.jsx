@@ -298,10 +298,10 @@ export function Layer({ hidden, fresh, workout }) {
     })
   }, [show, shakeOn])
   return <>
-    {spark && <SetSparkle key={spark.n} at={spark} />}
-    {snow > 0 && show && !reducedMotion() && <Snow key={snow} few={hidden} onGone={() => setSnow(0)} />}
-    {globe > 0 && show && shakeOn && <SnowGlobe key={globe} first={firstShake} stirRef={stirRef} onGone={() => setGlobe(0)} />}
-    {flight > 0 && !hidden && <div key={flight} className={'xm-flight' + (leaving ? ' xm-leave' : '')} aria-hidden="true"
+    {spark && <SetSparkle key={`spark-${spark.n}`} at={spark} />}
+    {snow > 0 && show && !reducedMotion() && <Snow key={`snow-${snow}`} few={hidden} onGone={() => setSnow(0)} />}
+    {globe > 0 && show && shakeOn && <SnowGlobe key={`globe-${globe}`} first={firstShake} stirRef={stirRef} onGone={() => setGlobe(0)} />}
+    {flight > 0 && !hidden && <div key={`flight-${flight}`} className={'xm-flight' + (leaving ? ' xm-leave' : '')} aria-hidden="true"
       onAnimationEnd={e => { if (e.target === e.currentTarget) setFlight(0) }}
       onTransitionEnd={e => { if (e.target === e.currentTarget && leaving) setFlight(0) }}><SantaTeam /></div>}
   </>

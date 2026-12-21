@@ -1,0 +1,93 @@
+/* Matte surfaces. The default profile uses one signal colour. Existing custom
+   accents are kept for people who deliberately picked one in Settings. */
+:root:root {
+  --bg: #181917;
+  --bg-el: #1d1e1c;
+  --surface: #232523;
+  --surface-2: #303230;
+  --surface-3: #414340;
+  --surface-raised: #30312f;
+  --label: #f1f0e9;
+  --label-2: #b3b4ad;
+  --label-dim: #a8aba2;
+  --label-3: #858780;
+  --sep: #40423e;
+  --sep-op: #434540;
+  --og-edge: #454741;
+  --og-well: #191a18;
+  --og-rule: #7c7f76;
+  --og-led: #ff7735;
+  --og-led-ink: #ff8849;
+  --og-led-soft: #3e2a20;
+  --og-key-top: #ffffff14;
+  --og-mono: ui-monospace, 'SFMono-Regular', 'Roboto Mono', Consolas, monospace;
+  --r: 8px;
+}
+:root:root[data-theme=light] {
+  --bg: #ebe5d8;
+  --bg-el: #eee9dd;
+  --surface: #f7f3e8;
+  --surface-2: #e9e2d4;
+  --surface-3: #d7cebd;
+  --surface-raised: #fcf8ec;
+  --label: #302d26;
+  --label-2: #5e574d;
+  --label-dim: #686053;
+  --label-3: #746b5d;
+  --sep: #d3cab8;
+  --sep-op: #c6bdab;
+  --og-edge: #c8beac;
+  --og-well: #e5ddcd;
+  --og-rule: #908472;
+  --og-led: #b5431d;
+  --og-led-ink: #a33713;
+  --og-led-soft: #f2d8c5;
+  --og-key-top: #ffffff99;
+}
+:root:root[data-accent=brand], :root:root[data-accent=brand][data-theme=light] {
+  --acc: var(--og-led); --acc-ink: var(--og-led-ink); --on-acc: #20160f;
+  --acc-2: #dd541b; --acc-soft: var(--og-led-soft);
+  --green: var(--og-led); --green-ink: var(--og-led-ink); --on-green: #20160f;
+  --orange-ink: var(--og-led-ink); --orange: var(--og-led);
+}
+:root:root[data-accent=brand][data-theme=light] {
+  --on-acc: #fff9eb; --on-green: #fff9eb; --acc-2: #922e11;
+}
+:is(.og-home, .og-well, #tabbar) {
+  font-variant-numeric: tabular-nums;
+  --ease: ease-out;
+  --fast: 80ms;
+}
+:is(.og-home, .og-well, #tabbar) button:not(:disabled) {
+  transition: transform 75ms ease-out, background-color 85ms linear, color 85ms linear;
+}
+:is(.og-home, .og-well, #tabbar) button:active:not(:disabled) { transform: translateY(1px); filter: brightness(.92) }
+:is(.og-home, .og-well, #tabbar) :focus-visible { outline: 2px solid var(--acc-ink); outline-offset: 2px }
+.og-home .card, .og-home .btn, .og-well .btn { border-radius: 7px; box-shadow: none }
+.og-home .card { border: 1px solid var(--og-edge) }
+html #tabbar.og-keys {
+  margin: 0; padding: 6px 8px calc(6px + var(--sab)); background: var(--bg-el);
+  gap: 4px; align-items: stretch; border-top: 1px solid var(--og-edge);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+#tabbar.og-keys button, #tabbar.og-keys button.start {
+  margin: 0; height: auto; min-height: 52px; gap: 4px; padding: 6px 1px 5px;
+  justify-content: center; background: var(--surface); color: var(--label-2); min-width: 0;
+  box-shadow: inset 0 1px var(--og-key-top), 0 1px 1px #0002;
+  border-radius: 5px; border: 1px solid var(--sep); font-size: .73rem;
+}
+#tabbar.og-keys button.on { background: var(--surface-2); color: var(--acc-ink); border-bottom-color: var(--acc) }
+#tabbar.og-keys button.start .cir, #tabbar.og-keys button.start.rec .cir {
+  width: auto; height: auto; margin: 0; color: var(--acc-ink); background: transparent;
+  border: 0; border-radius: 0; box-shadow: none; transform: none;
+}
+#tabbar.og-keys button.start span { color: var(--label) }
+#tabbar.og-keys button.start.rec span { color: var(--acc-ink) }
+#tabbar.og-keys button.start.rec .cir::after { display: none }
+#tabbar.og-keys button .icn, #tabbar.og-keys button.start .cir .icn { font-size: 1.22rem; --icon-stroke: 1.8 }
+@media (prefers-reduced-motion: reduce) {
+  :is(.og-home, .og-well, #tabbar) button:not(:disabled) { transition: none; transform: none }
+}
+@media (prefers-contrast: more) {
+  :root:root:root { --label-2: var(--label); --label-dim: var(--label); --og-edge: var(--label-3) }
+}

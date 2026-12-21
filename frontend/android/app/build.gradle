@@ -7,11 +7,11 @@ android {
         buildConfig = true
     }
     defaultConfig {
-        applicationId "ch.duartesantos.opengym"
+        applicationId "local.opengym.wellness"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // 20000 + n since 1.4.7: always above the Wear OS app's code (n + 10000), see wear/build.gradle (#1687).
-        versionCode 20059
+        versionCode 20071
         versionName "1.4.7"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -76,7 +76,7 @@ android {
         sideload {
             dimension = "channel"
             isDefault = true
-            buildConfigField "String", "CHANNEL", '"sideload"'
+            buildConfigField "String", "CHANNEL", '"wellness"'
             buildConfigField "boolean", "BACKGROUND_LOCATION", "true"
         }
         play {
@@ -105,6 +105,7 @@ android {
     // WatchBridgePlugin answers "no Garmin" too (docs/GARMIN.md, "Licence and builds").
     sourceSets {
         sideload.java.srcDirs += ['src/gms/java', 'src/ciq/java']
+        sideload.java.exclude '**/InstallPlugin.java'
         play.java.srcDirs += ['src/gms/java', 'src/ciq/java']
         // openGym Offline answers "no watch, no Garmin, no packs, no updater" like F-Droid.
         offline.java.srcDirs += ['src/fdroid/java']

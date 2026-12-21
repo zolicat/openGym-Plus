@@ -69,7 +69,10 @@ export default function CoachSetup() {
   const setBaseUrl = value => setBases(previous => ({ ...previous, [provider]: value }))
   const [model, setModel] = useState(coachLocal?.model || '')
   const [key, setKey] = useState('')
-  const [hasKey, setHasKey] = useState(false)
+  const [storedKey, setHasKey] = useState(false)
+  const sameDestination = provider === (coachLocal?.provider || 'anthropic') && (coachLocal?.baseUrl || '') === baseUrl
+  const hasKey = storedKey && sameDestination
+  const bailian = provider === 'compatible' && baseUrl === 'https://dashscope.aliyuncs.com/compatible-mode/v1'
   const [models, setModels] = useState(null)
   const [prices, setPrices] = useState(null)
   const cardFor = id => (id === 'compatible' ? 'local' : CARDS.some(c => c.id === id) ? id : null)
@@ -119,12 +122,12 @@ export default function CoachSetup() {
     // empty means the default. This one has no default, so empty is nowhere to call.
     if (meta.baseUrl && !meta.defaultBase && !v.value) return toast(t('Enter the endpoint URL'))
     if (v.value && !phoneMayCall(v.value)) return toast(cleartextRefused())
-    if (!meta.keyOptional && !fresh.trim() && !hasKey) return toast(t('Enter your API key'))
+    if ((!meta.keyOptional || bailian) && !fresh.trim() && !hasKey) return toast(t('Enter your API key'))
     setBusy(true); setStep(0)
     try {
       const local = await import('../lib/coach-local.js')
       setStep(1)
-      const k = fresh.trim() || await getApiKey()
+      const k = fresh.trim() || (hasKey ? await getApiKey() : null)
       const r = await local.localModels({ provider, baseUrl: v.value }, k)
       if (!r.ok) { setStep(-1); toast(t('Could not reach the provider: {0}', r.error)); return }
       setModels(r.models)
@@ -145,6 +148,7 @@ export default function CoachSetup() {
     if (!v.ok) return toast(v.error)
     if (meta.baseUrl && !meta.defaultBase && !v.value) return toast(t('Enter the endpoint URL'))
     const chosen = model || meta.defaultModel
+    if (storedKey && !sameDestination && !key.trim()) return toast('切换服务前请填写对应的密钥，或先关闭原教练并清除密钥。')
     if (!chosen) return toast(t('Pick a model'))
     // The endpoint can still be edited after the models were listed.
     if (v.value && !phoneMayCall(v.value)) return toast(cleartextRefused())
@@ -168,7 +172,7 @@ export default function CoachSetup() {
     setKey(v)
     const other = providerOfKey(v)
     // A regional preset is an explicit destination. A key prefix alone cannot override it.
-    if (!meta.regionalBases && other && other !== provider && HTTP_PROVIDERS[other]) {
+    if (!meta.regionalBases && !(provider === 'compatible' && baseUrl.trim()) && other && other !== provider && HTTP_PROVIDERS[other]) {
       setProvider(other)
       setCard(cardFor(other))
       toast(t('That looks like a {0} key, so I switched to {0}.', HTTP_PROVIDERS[other].label))
@@ -184,7 +188,7 @@ export default function CoachSetup() {
     if (!v.trim()) return toast(t('Nothing to paste. Copy the key first, then try again.'))
     onKey(v.trim())
   }
-  const pick = c => { setCard(c.id); setProvider(c.provider); setFound(null); setOrSession(null) }
+  const pick = c => { if (provider !== c.provider) setKey(''); setCard(c.id); setProvider(c.provider); setFound(null); setOrSession(null) }
 
   // A key from OpenRouter's own sign-in goes where a pasted one would, then the models are listed.
   const gotOpenRouterKey = async k => {
@@ -277,7 +281,7 @@ export default function CoachSetup() {
         </div>
         <div className="row" style={{ flexWrap: 'wrap', gap: 7, padding: '4px 12px 10px' }}>
           {HTTP_PROVIDER_IDS.filter(id => !CARDS.some(c => c.provider === id && c.id !== 'local')).map(id => <button key={id} className={'chip' + (id === provider && !card ? ' on' : '')} disabled={busy}
-            onClick={() => { setCard(null); setProvider(id); setFound(null) }}>{HTTP_PROVIDERS[id].label}</button>)}
+            onClick={() => pick({ id: null, provider: id })}>{HTTP_PROVIDERS[id].label}</button>)}
         </div>
       </Section>
 
@@ -300,7 +304,11 @@ export default function CoachSetup() {
         footer={isCleartext(baseUrl) && !phoneMayCall(baseUrl) ? <span style={{ color: 'var(--red)' }}>{cleartextRefused()}</span> : t('Plain http only on your home network')}>
         <div style={{ padding: '8px 12px' }}>
           <TextField value={baseUrl} placeholder="https://ollama.example.com" inputMode="url" autoCapitalize="none" autoCorrect="off"
-            onChange={e => setBaseUrl(e.target.value)} />
+            onChange={e => { setBaseUrl(e.target.value); setKey('') }} />
+          {provider === 'compatible' && <button type="button" className="chip" disabled={busy} onClick={() => {
+            setBaseUrl('https://dashscope.aliyuncs.com/compatible-mode/v1')
+            setCard(null); setKey(''); setModel('qwen-plus'); setModels(null); setPrices(null); setStep(-1)
+          }}>阿里云百炼 · 北京 · Qwen Plus</button>}
         </div>
       </Section>}
 

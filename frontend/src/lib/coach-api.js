@@ -9,6 +9,8 @@ import { useEffect, useState, useCallback, useRef } from 'react'
 import { api } from './api.js'
 import { DEMO } from './demo.js'
 import { MOBILE } from './mobile.js'
+import { authorizedVitals } from './health-caps.ts'
+import { isOn } from './modules.js'
 import { t, tn, getLang } from './i18n.js'
 import { useStore } from '../store/useStore.js'
 import { todayForCoach } from './coach-context.js'
@@ -127,12 +129,16 @@ export async function adoptCadence() {
 export const coachStatus = async () => DEMO ? (await demo()).demoStatus() : LOCAL() ? (await local()).localStatus() : api('/api/coach/status')
 // The phone's vitals (sleep, heart rate, HRV, steps) go along only when the person shares health
 // with the Coach (Coach menu, What the Coach sees); they never sync, so the request carries them.
+const sharesVitals = st => isOn(st, 'health') && isOn(st, 'coach') && shareOf(st).health
 async function vitalsForCoach(st) {
-  if (!MOBILE || !shareOf(st).health) return null
+  if (!MOBILE || !sharesVitals(st)) return null
   try {
-    const [{ loadHealth }, { vitalsSummary }] = await Promise.all([import('./health-sync.js'), import('./vitals.js')])
-    const h = await loadHealth()
-    return h?.vitals ? vitalsSummary(h.vitals) : null
+    const [{ loadHealth, healthStatus }, { vitalsSummary }] = await Promise.all([import('./health-sync.js'), import('./vitals.js')])
+    if (!(await loadHealth())?.readVitals) return null
+    const status = await healthStatus()
+    // A change to the read or sharing switch while the OS was answering must take effect too.
+    const visible = authorizedVitals(await loadHealth(), status)
+    return visible && sharesVitals(S()) ? vitalsSummary(visible) : null
   } catch { return null }
 }
 const _requestReview = async note => DEMO ? (await demo()).demoReview(S()) : LOCAL() ? (await local()).localReview(S(), note, await vitalsForCoach(S())) : api('/api/coach/review', { method: 'POST', body: JSON.stringify({ note: note || '', lang: getLang(), vitals: await vitalsForCoach(S()) }) })

@@ -30,8 +30,9 @@ let firstVisible = null
 
 /** The screen-wide layer (the spider, the witch, the snow). `hidden` on the workout screen, where a
     theme draws only what its "Also during workouts" switch allows (`workout`), if anything. */
-export function SeasonalLayer({ hidden = false }) {
-  const id = useSeason()
+export function SeasonalLayer({ hidden = false, quiet = false }) {
+  const enabled = useSeason()
+  const id = quiet ? null : enabled
   const inWorkout = useStore(s => seasonInWorkout(s.S))
   if (id && firstVisible === null) firstVisible = !hidden
   // The CSS of a theme is scoped to html[data-season], so a theme switched off mid-session

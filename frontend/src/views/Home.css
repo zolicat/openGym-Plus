@@ -1,0 +1,66 @@
+.og-home > .hdr { align-items: center; gap: 12px; margin: 6px 0 19px }
+.og-home .hdr .og-wordmark { margin: 0; font-size: 1.6rem; font-weight: 760; letter-spacing: -.052em; line-height: 1.13 }
+.og-wordmark span { color: var(--acc-ink); margin-left: 2px }
+.og-home .hdr .sub { color: var(--label-2); font-size: .8rem; margin-top: 6px; letter-spacing: .02em }
+.og-device {
+  margin-inline-start: auto; display: flex; align-items: center; gap: 7px; font: 600 .74rem var(--og-mono);
+  color: var(--label-2); letter-spacing: .075em; overflow-wrap: anywhere; max-width: 32%;
+}
+.og-device i { width: 7px; height: 7px; flex-shrink: 0; background: var(--label-2); border-radius: 50% }
+.og-device i[data-alert=true] { background: var(--acc) }
+.og-home .hdr .iconbtn { width: 42px; height: 42px; border-radius: 6px; border: 1px solid var(--og-edge); background: var(--surface); font-size: 1.14rem; color: var(--label) }
+.today-focus { display: grid; gap: 6px }
+.today-focus .today-row {
+  margin: 0; padding: 16px; border-radius: 8px; border: 1px solid var(--og-edge);
+  background: var(--surface); box-shadow: inset 0 1px var(--og-key-top);
+}
+.today-focus .today-row:not(.today-split) { display: grid; gap: 17px; grid-template-columns: 1fr; justify-content: stretch }
+.today-focus .today-row:active { background: var(--bg-el) }
+.today-focus .today-split { border-inline-start: 3px solid var(--acc) }
+.today-display { display: flex; justify-content: space-between; align-items: center; gap: 10px }
+.today-copy { min-width: 0; overflow-wrap: anywhere }
+.today-focus .today-copy .lbl2 {
+  display: flex; align-items: center; gap: 6px; color: var(--label-2); letter-spacing: .04em;
+  font-size: .8rem; font-weight: 550;
+}
+.today-focus .today-copy .lbl2 svg { font-size: 1rem; color: var(--acc-ink) }
+.today-focus .today-copy .ttl { font-size: clamp(1.35rem, 6.1vw, 1.8rem); font-weight: 650; margin-top: 6px }
+.today-focus .today-copy .ss { margin-top: 6px; line-height: 1.4 }
+.today-display time { font: 500 clamp(1.95rem, 10vw, 3rem)/1 var(--og-mono); letter-spacing: -.052em; font-variant-numeric: tabular-nums }
+.og-time-scale { position: relative; margin: 0 2px; color: var(--label-2) }
+.og-time-scale div, .og-time-scale span { display: flex; justify-content: space-between }
+.og-time-scale div { background: var(--og-well); align-items: end; border-bottom: 1px solid var(--og-rule) }
+.og-time-scale i { background: var(--og-rule); width: 1px; height: 5px }
+.og-time-scale i:nth-child(4n + 1) { height: 10px }
+.og-time-scale i:nth-child(24n + 1) { height: 17px; background: var(--label-2) }
+.og-time-scale b { position: absolute; top: -3px; width: 2px; height: 23px; background: var(--acc) }
+.og-time-scale b::before { content: ''; position: absolute; left: -3px; top: -1px; border: 4px solid transparent; border-top: 6px solid var(--acc) }
+.og-time-scale span { margin-top: 6px }
+.og-time-scale small { font: .7rem var(--og-mono) }
+.today-action { display: flex; align-items: center; gap: 10px }
+.today-action .tag {
+  display: flex; flex: 1; align-items: center; justify-content: center; gap: 6px;
+  font-weight: 620; font-size: .89rem; line-height: 1.3; white-space: normal;
+  color: var(--label); padding: 10px; min-height: 44px; background: var(--surface-2);
+  border: 1px solid var(--og-edge); border-radius: 5px; box-shadow: inset 0 1px var(--og-key-top), 0 1px 1px #0002;
+}
+.today-action .tag svg { font-size: 1.05rem; color: var(--acc-ink) }
+.today-row:active .today-action .tag { transform: translateY(1px); box-shadow: none }
+.og-home .og-calendar { padding: 5px 12px 4px }
+.og-week-nav { margin: 0 -6px 4px }
+.og-week-nav .iconbtn { min-height: 42px; min-width: 42px; color: var(--label-2) }
+.og-week-nav .small { color: var(--label); font-size: .92rem }
+.og-calendar .week { gap: 2px }
+.og-calendar .wday { min-width: 0; padding: 7px 0; border-radius: 4px }
+.og-calendar .wday .num { font: 600 1rem/1.2 var(--og-mono); margin: 6px 0 }
+.og-calendar .wday.today { background: var(--og-well); box-shadow: inset 0 2px var(--acc) }
+.og-calendar .wday.today .num, .og-calendar .wday.today .lbl { color: var(--acc-ink); background: none; width: auto; height: auto }
+.og-calendar .wday .dot.done { background: var(--acc) }
+.og-plan-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin-top: 10px; border-top: 1px solid var(--sep) }
+.og-plan-actions .dim { color: var(--label-2); min-height: 42px }
+.og-home .btn.primary { box-shadow: none }
+@media (max-width: 360px) {
+  .og-home .og-calendar { padding-inline: 8px }
+  .today-focus .today-row { padding: 13px }
+  .og-home > .hdr { gap: 6px }
+}

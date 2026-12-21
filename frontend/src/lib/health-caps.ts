@@ -15,7 +15,8 @@
 /** Health Connect's read names (HealthRead.readPermission) for the body-composition switch. */
 export const BODY_READS = ['bodyFat', 'leanMass', 'boneMass', 'bodyWater', 'bmr']
 /** The vitals switch's four (lib/vitals.js): one switch, each its own permission in the dialog. */
-export const VITAL_READS = ['sleep', 'restingHeartRate', 'hrv', 'steps']
+const VITAL_KEYS = { sleep: 'sleepMin', restingHeartRate: 'rhr', hrv: 'hrv', steps: 'steps' }
+export const VITAL_READS = Object.keys(VITAL_KEYS)
 // The kind each body read is stored and shown as (lib/health-read.js BODY_KINDS).
 const BODY_KIND: Record<string, string> = { bodyFat: 'fat', leanMass: 'lean', boneMass: 'bone', bodyWater: 'water', bmr: 'bmr' }
 
@@ -42,6 +43,32 @@ export function readsFor(names: string[], caps: HealthCaps | null | undefined): 
 /** Whether the vitals switch (sleep, resting heart rate, HRV, steps) has anything to read here. */
 export function vitalsReadable(caps: HealthCaps | null | undefined): boolean {
   return VITAL_READS.some(n => canRead(caps, n))
+}
+
+type VitalStatus = { status?: string, platform?: string | null, available?: unknown, read?: Record<string, boolean> }
+type VitalDays = Record<string, Record<string, number>>
+
+/** The cache keeps old readings when a permission is revoked. Filter before display or aggregation. */
+export function authorizedVitals(h: { readVitals?: boolean, vitals?: { days?: VitalDays } }, st: VitalStatus) {
+  if (h?.readVitals !== true || !h.vitals?.days || st?.status !== 'available') return null
+  // Apple Health deliberately does not report read grants. Android must affirm each kind.
+  const ios = st.platform === 'ios'
+  if (!ios && (st.platform !== 'android' || st.read?.vitals !== true)) return null
+  const caps = capsOf(st)
+  const keys = Object.entries(VITAL_KEYS)
+    .filter(([name]) => canRead(caps, name) && (ios || st.read?.[name] === true))
+    .map(([, key]) => key)
+  if (!keys.length) return null
+  const days: VitalDays = {}
+  for (const [date, row] of Object.entries(h.vitals.days)) {
+    const allowed: Record<string, number> = {}
+    for (const k of keys) {
+      const value = row?.[k]
+      if (value != null && Number.isFinite(value)) allowed[k] = value
+    }
+    if (Object.keys(allowed).length) days[date] = allowed
+  }
+  return Object.keys(days).length ? { days } : null
 }
 
 /** Whether body composition reads more than body fat and lean mass here (bone, water, BMR). */

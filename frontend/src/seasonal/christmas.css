@@ -78,6 +78,9 @@
   animation:xm-swoop 12s cubic-bezier(.45,.05,.55,.95) both;transition:opacity .25s ease-out;
 }
 .xm-flight.xm-leave{opacity:0}
+/* Keep the body model and timers clear without cancelling the animation-end cleanup. */
+body:has(.og-well) :is(.xm-flight,.xm-snowfall){visibility:hidden}
+body:has(.og-home) .xm-snowfall{opacity:.28}
 .xm-teamsvg{display:block;width:100%;height:auto;overflow:visible}
 .xm-teamsvg .xm-deer{fill:var(--xm-deer)}
 .xm-teamsvg .xm-ear{fill:var(--xm-deer-2)}

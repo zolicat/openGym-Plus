@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const h = vi.hoisted(() => {
   vi.stubEnv('VITE_MOBILE', '1')
-  return { files: new Map() }
+  return { files: new Map(), writes: 0 }
 })
 vi.mock('@capacitor/filesystem', () => ({
   Directory: { Data: 'DATA', Documents: 'DOCUMENTS', Cache: 'CACHE' },
@@ -18,7 +18,11 @@ vi.mock('@capacitor/filesystem', () => ({
       if (!h.files.has(k)) throw new Error('File does not exist')
       return { data: h.files.get(k) }
     },
-    writeFile: async ({ path, directory, data }) => { h.files.set(directory + '/' + path, data); return { uri: 'file://' + path } },
+    writeFile: async ({ path, directory, data }) => {
+      if (directory === 'DOCUMENTS') h.writes++
+      h.files.set(directory + '/' + path, data)
+      return { uri: 'file://' + path }
+    },
     readdir: async () => ({ files: [] }),
     deleteFile: async () => {},
   },
@@ -39,7 +43,81 @@ const W = { id: 'w1', d: '2026-09-27', start: 1, end: 2, entries: [] }
 const ref = c => ({ kind: 'image', hash: c.repeat(64), mime: 'image/webp', size: 3, width: 8, height: 6, at: 1 })
 const backups = () => [...h.files].filter(([k]) => k.startsWith('DOCUMENTS/')).map(([, v]) => JSON.parse(v))
 
-afterEach(() => { h.files.clear(); useStore.setState({ S: clone(DEF), user: null, ready: false }) })
+afterEach(() => {
+  vi.useRealTimers()
+  localStorage.clear()
+  h.files.clear()
+  h.writes = 0
+  useStore.setState({ S: clone(DEF), user: null, ready: false })
+})
+
+describe('mobile journal auto-backups', () => {
+  const update = mut => useStore.getState().update(mut)
+  const day = '2026-12-27'
+  const start = extra => {
+    vi.useFakeTimers()
+    useStore.setState({ S: { ...clone(DEF), autoBackup: true, ...extra }, ready: true })
+  }
+  const settle = async () => {
+    await vi.advanceTimersByTimeAsync(2100)
+    await vi.dynamicImportSettled()
+  }
+
+  it.each([
+    ['fitMeals', n => ({ meal: 'lunch', date: day, grams: n * 50 })],
+    ['fitWater', n => n * 250],
+    ['fitRecovery', n => ({ sleep: n + 5 })],
+    ['fitSessions', n => ({ date: day, sets: n })],
+  ])('saves edits to %s without a workout', async (field, value) => {
+    start({ [field]: { [day]: value(1) } })
+    update(s => { s[field][day] = value(2) })
+    await vi.advanceTimersByTimeAsync(1500)
+    update(s => { s[field][day] = value(3) })
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(h.writes).toBe(0)
+    await settle()
+    expect(h.writes).toBe(1)
+    expect(backups()[0][field][day]).toEqual(value(3))
+  })
+
+  it('flushes a new entry once when the app backgrounds during the debounce', async () => {
+    useStore.setState({ S: { ...clone(DEF), autoBackup: true }, ready: true })
+    update(s => { s.fitWater = { [day]: 250 } })
+    document.dispatchEvent(new Event('pause'))
+    await vi.waitFor(() => expect(h.writes).toBe(1))
+    expect(JSON.parse(h.files.get('DATA/opengym-state.json')).fitWater[day]).toBe(250)
+    expect(backups()[0].fitWater[day]).toBe(250)
+    document.dispatchEvent(new Event('pause'))
+    await vi.dynamicImportSettled()
+    expect(h.writes).toBe(1)
+  })
+
+  it('never writes the new profile from an old profile’s timer', async () => {
+    start()
+    update(s => { s.fitWater = { [day]: 250 } })
+    useStore.setState({ user: { id: 'new' }, S: { ...clone(DEF), autoBackup: true, fitWater: { [day]: 500 } } })
+    await settle()
+    expect(h.writes).toBe(0)
+  })
+
+  it('does not replace the backup for reads or removals, after opting out, or in the tour', async () => {
+    start({ fitWater: { [day]: 250, yesterday: 100 } })
+    update(s => { s.fitWater.yesterday = 100 })
+    update(s => { delete s.fitWater[day] })
+    await settle()
+    update(s => { s.fitWater[day] = 750 })
+    update(s => { s.autoBackup = false })
+    update(s => { s.fitWater[day] = 1000 })
+    await settle()
+    update(s => { s.autoBackup = true })
+    useStore.getState().enterTourSandbox()
+    try {
+      update(s => { s.fitWater[day] = 2000 })
+      await settle()
+    } finally { useStore.getState().leaveTourSandbox() }
+    expect(h.writes).toBe(0)
+  })
+})
 
 describe('auto-backup and a workout\'s photos and videos', () => {
   it('a photo added after finishing is in the day\'s backup, one write for two picked together', async () => {

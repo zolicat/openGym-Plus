@@ -1,0 +1,33 @@
+Anatomical model for openGym+ Wellness
+
+Écorché (github.com/Charleeh/ecorche), CC BY-SA 4.0. Based on BodyParts3D,
+© The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by
+Gauthier Kervyn, CC BY-SA 4.0.
+
+Source model and structure metadata by Charleeh
+https://github.com/Charleeh/ecorche/tree/320805e06aee51e2e6f6b22533eb2a59d43f2d4d/model
+
+Changes in this edition
+We reduced the triangle count, normalized the coordinates, selected and
+grouped structures by exercise, adjusted vertex colors and compressed
+the model for offline display. The arms are rotated at the shoulders. A
+smoothed outer surface is fitted to the source anatomy, with a neutral
+head, transferred muscle labels and baked shading at muscle boundaries.
+
+The adapted model and its derived structure data are shared separately
+under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+See LICENSES/CC-BY-SA-4.0.txt for the full license and ATTRIBUTION.md for
+the original credits, source data and earlier modifications.
+
+BodyParts3D, © The Database Center for Life Science licensed under
+CC Attribution 4.0 International
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+https://creativecommons.org/licenses/by/4.0/
+
+Z-Anatomy, the libre 3D atlas of anatomy
+Human anatomy models by Kousaku Okubo and Gauthier Kervyn
+https://www.z-anatomy.com/
+
+The model is supplied without warranty for educational use. It is not
+a medical device and must not be used for diagnosis or treatment.

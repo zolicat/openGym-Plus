@@ -1,6 +1,6 @@
 {
-  "appId": "ch.duartesantos.opengym",
-  "appName": "openGym",
+  "appId": "local.opengym.wellness",
+  "appName": "openGym+",
   "webDir": "dist",
   "backgroundColor": "#0c0e12",
   "android": {

@@ -78,6 +78,9 @@ describe('activities: from the health store', () => {
   })
   it('skips openGym\'s own, strength, gym cardio, walks, short ones and the future', () => {
     expect(isOwnRecord({ origin: 'ch.duartesantos.opengym' })).toBe(true)
+    expect(isOwnRecord({ origin: 'local.opengym.wellness' })).toBe(true)
+    expect(isOwnRecord({ origin: 'local.opengym.wellnessx' })).toBe(false)
+    expect(activityFromHealth({ ...rec, origin: 'local.opengym.wellness' }, {}, 'hc', now)).toBe(null)
     expect(isOwnRecord({ origin: 'ch.opengym.app.watchkitapp' })).toBe(true)
     expect(isOwnRecord({ clientId: 'opengym-w-1' })).toBe(true)
     expect(activityFromHealth({ ...rec, origin: 'ch.opengym.app' }, {}, 'ah', now)).toBe(null)

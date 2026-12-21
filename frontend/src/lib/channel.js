@@ -1,5 +1,6 @@
 // Where this copy of the app came from, which decides who installs its updates:
 //   'sideload' the APK from GitHub or opengym.ch: it checks GitHub and installs updates itself
+//   'wellness' the independently signed openGym+ APK, updated manually
 //   'play'     Google Play, which updates it (and does not allow an app to update itself)
 //   'fdroid'   F-Droid, which builds it from source and updates it. Nothing from Google Play
 //              services in it: no Wear OS link, and the check-in scanner is the browser's
@@ -11,9 +12,9 @@
 // Android says which build it is (ChannelPlugin.java, the build flavour). An APK from before the
 // plugin existed is a sideloaded one: the Play build never shipped without it.
 import { MOBILE } from './mobile.js'
-import { setOfflineBuild } from './build-caps.js'
+import { setOfflineBuild, setWellnessBuild } from './build-caps.js'
 
-const NATIVE = new Set(['play', 'fdroid', 'offline'])
+const NATIVE = new Set(['play', 'fdroid', 'offline', 'wellness'])
 
 // The Android answer also says whether this build may ask for background location: a Play build
 // made with -PplayWithoutBackgroundLocation (app/build.gradle, Google Play's plan B) can't, so it
@@ -63,7 +64,9 @@ export async function nativeScanner() {
  *  for it (briefly) before the first render, so no screen ever shows a sync button first. */
 export async function initBuildCaps() {
   if (!MOBILE) return false
-  const offline = (await getChannel()) === 'offline'
+  const channel = await getChannel()
+  setWellnessBuild(channel === 'wellness')
+  const offline = channel === 'offline'
   setOfflineBuild(offline)
   return offline
 }

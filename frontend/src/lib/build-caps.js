@@ -20,7 +20,17 @@ export const OFFLINE_OFF_MODULES = ['coach', 'integrations', 'community']
 export const OFFLINE_OFF_CARDS = ['hevy', 'strava', 'webdav', 'calendar', 'webhook', 'coach', 'mcp', 'opennutrition']
 
 let offline = false
+let wellness = false
 const subs = new Set()
+
+/** The independently signed openGym+ Android app. */
+export const wellnessBuild = () => wellness
+
+export function setWellnessBuild(v) {
+  if (wellness === !!v) return
+  wellness = !!v
+  notifyBuildCaps()
+}
 
 /** Whether this is openGym Offline, the build without the INTERNET permission. */
 export const offlineBuild = () => offline
@@ -33,6 +43,10 @@ export function setOfflineBuild(v) {
   if (v === offline) return
   offline = v
   setUnavailableModules(v ? OFFLINE_OFF_MODULES : [])
+  notifyBuildCaps()
+}
+
+function notifyBuildCaps() {
   subs.forEach(fn => { try { fn() } catch { /* a listener's own trouble */ } })
 }
 

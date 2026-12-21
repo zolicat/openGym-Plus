@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { dropBrokenRows } from './backup-sane.js'
+import { loggedCalories, nutritionWeek } from '../wellness/NutritionData.js'
 
 const good = () => ({
   workouts: [{ id: 'w1', d: '2026-11-01', entries: [{ id: '0025', sets: [{ w: 60, r: 8, done: true }] }] }],
@@ -65,5 +66,51 @@ describe('dropBrokenRows', () => {
   it('leaves a key the backup does not carry out of the result', () => {
     const s = good(); delete s.customEx
     expect('customEx' in dropBrokenRows({ ...s, workouts: [null] }).state).toBe(false)
+  })
+
+  it('keeps Home and the weekly diary readable when a backup contains broken journal entries', () => {
+    const date = '2026-11-01'
+    const food = { name: 'Rice', kcal: 130, protein: 2, carbs: 28, fat: 0 }
+    const meal = { date, meal: 'lunch', foodId: 'rice', grams: 150, ...food }
+    const session = { id: 's', date, name: 'Test', completed: 1, total: 2, duration: 0, pain: 0 }
+    const s = {
+      ...good(), fitMeals: { a: meal, b: null, c: { ...meal, date: 123 } },
+      fitFoods: { rice: food, bad: { ...food, name: [] } },
+      fitWater: { [date]: 0, broken: '500' }, fitGoals: { kcal: 2000, water: null },
+      fitRecovery: { [date]: { pain: 0, sleep: 0, note: 'ok' }, broken: null },
+      fitSessions: { s: session, broken: null },
+    }
+    const copy = structuredClone(s)
+    const { state, dropped } = dropBrokenRows(s)
+    expect(s).toEqual(copy)
+    expect(dropped).toBe(7)
+    expect(state).toEqual({
+      ...good(), fitMeals: { a: meal }, fitFoods: { rice: food }, fitWater: { [date]: 0 },
+      fitGoals: { kcal: 2000 }, fitRecovery: { [date]: { pain: 0, sleep: 0, note: 'ok' } },
+      fitSessions: { s: session },
+    })
+    expect(loggedCalories(state.fitMeals, date)).toBe(195)
+    expect(nutritionWeek({ meals: state.fitMeals }, date).count).toBe(1)
+    expect(dropBrokenRows(state).state).toBe(state)
+  })
+
+  it('retains readable steps and plans, including references to unavailable movements', () => {
+    const step = { moveId: 'unknown', sets: 1, reps: 1, seconds: 0, rest: 0 }
+    const move = { id: 'a', name: 'A', region: 'knee', instructions: 'Move' }
+    const s = {
+      ...good(), fitMoves: { a: move, b: 5 }, fitPlans: {
+        p: { id: 'p', name: 'P', steps: [null, step, { sets: 2 }] },
+        q: { id: 'q', name: 'Q' }, r: null,
+      }, fitWater: [], fitSessions: null,
+    }
+    const { state } = dropBrokenRows(s)
+    expect(state.fitMoves).toEqual({ a: move })
+    expect(state.fitPlans).toEqual({
+      p: { id: 'p', name: 'P', steps: [step] }, q: { id: 'q', name: 'Q', steps: [] },
+    })
+    expect(state.fitWater).toEqual({})
+    expect(state.fitSessions).toEqual({})
+    expect(s.fitPlans.p.steps).toHaveLength(3)
+    expect(dropBrokenRows(state).state).toBe(state)
   })
 })

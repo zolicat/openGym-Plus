@@ -9,6 +9,15 @@ import { menuSheet, confirmSheet } from '../sheets.jsx'
 import { syncMedia } from '../lib/media-sync.js'
 import { limitsFrom } from '../lib/media-limits.js'
 
+function journalWarning({ wellness, wellnessChanged = 0, workouts }) {
+  const missing = wellness - wellnessChanged
+  const absent = [missing && missing + ' 项健康记录', workouts && workouts + ' 次训练'].filter(Boolean).join('和')
+  return [
+    absent && `备份缺少 ${absent}。替换会删除这些记录，合并可保留。`,
+    wellnessChanged && `${wellnessChanged} 项健康记录的内容不同。替换或合并都会采用备份中的值。如需保留当前值，请先取消并导出备份。`,
+  ].filter(Boolean).join('')
+}
+
 /** `read`: what lib/backup-media.js readBackupFile answered. `onDone` after the import. */
 export async function confirmBackupImport(read, { onDone } = {}) {
   const toast = m => useUI.getState().toast(m)
@@ -33,7 +42,9 @@ export async function confirmBackupImport(read, { onDone } = {}) {
     const n = conflict.workouts
     menuSheet({
       title: t('Import backup?'),
-      subtitle: conflict.device
+      subtitle: conflict.wellness
+        ? journalWarning(conflict)
+        : conflict.device
         ? t(n === 1 ? 'This device has 1 workout that is not in this backup. Replacing deletes it.'
           : 'This device has {0} workouts that are not in this backup. Replacing deletes them.', n)
         : t(n === 1

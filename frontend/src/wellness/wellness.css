@@ -1,0 +1,142 @@
+@media (min-width: 741px) and (max-width: 999px) {
+  #app:has(.og-well) { max-width: 100% }
+}
+.og-well {
+  --og-panel: var(--surface);
+  --og-soft: var(--surface-2);
+  --og-ink: var(--label);
+  --og-muted: var(--label-2);
+  --og-radius: 7px;
+  --og-line: var(--og-edge);
+  --og-tint: var(--acc-ink, var(--acc));
+  max-width: 1050px;
+  margin: 0 auto;
+  color: var(--label);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.og-head, .og-day, .og-line, .og-pair, .og-exercise, .og-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.og-head { flex-wrap: wrap; margin-bottom: 16px }
+.og-head h1 { margin: 0; font-size: 23px; font-weight: 700; letter-spacing: -.02em }
+.og-head > button, .og-day button {
+  min-height: 42px; min-width: 40px;
+  background: var(--surface);
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  color: var(--og-tint);
+}
+.og-head > button { background: transparent; color: var(--label); margin-inline-start: -8px }
+.og-day {
+  margin-inline-start: auto; font-weight: 550; gap: 2px; font-size: 15px;
+  background: var(--og-panel); border-radius: 5px;
+}
+.og-day button { background: transparent; color: var(--label) }
+.og-day button:last-child { color: var(--og-tint) }
+.og-day button:active:not(:disabled), .og-head > button:active { background: var(--og-soft) }
+.og-day label { padding: 10px 8px; position: relative }
+.og-day input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer }
+.og-day input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; height: 100%; width: 100%; margin: 0; cursor: pointer }
+.og-day label:focus-within { outline: 2px solid var(--acc) }
+.og-day button:last-child { padding-inline: 12px; margin-inline-start: 0 }
+.og-head button:disabled, .og-panel button:disabled { opacity: .5 }
+.og-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-bottom: 12px; gap: 2px; padding: 3px; background: var(--og-well); border: 1px solid var(--og-line); border-radius: 7px;
+}
+.og-tabs button {
+  position: relative; color: var(--og-muted); justify-content: center;
+  border-radius: 4px; font-weight: 600; font-size: 15px;
+  padding: 0 4px; min-height: 44px;
+}
+.og-tabs button[aria-pressed=true] { color: var(--label); background: var(--surface-2); box-shadow: inset 0 1px var(--og-key-top) }
+.og-tabs button[aria-pressed=true]::after {
+  content: ''; position: absolute; inset: auto 0 -1px; margin: auto;
+  width: 24px; height: 2px; border-radius: 0; background: var(--acc);
+}
+.og-tabs button:active { background-color: var(--og-line) }
+.og-soft[aria-pressed=true] {
+  background: var(--acc);
+  color: var(--on-acc);
+}
+.og-split, .og-stack, .og-model, .og-panel {
+  display: grid;
+  align-content: start;
+  align-items: start;
+  gap: 14px;
+  min-width: 0;
+}
+.og-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) }
+.og-panel { background: var(--og-panel); border-radius: var(--og-radius); border: 1px solid var(--og-line); padding: 20px; font-size: 15px; line-height: 1.5 }
+.og-panel h2 { margin: 0; font-size: 17px; font-weight: 650; line-height: 1.4 }
+.og-line, .og-pair { justify-content: space-between; flex-wrap: wrap }
+.og-panel p, .og-muted { margin: 0; line-height: 1.6 }
+.og-muted, .og-panel small { font-size: 13px; color: var(--og-muted) }
+.og-panel details, .og-pair { border-top: 1px solid var(--sep); padding-top: 12px }
+.og-panel summary { font-weight: 550; cursor: pointer; padding: 6px 0 }
+.og-panel [role=alert] { color: var(--red) }
+.og-panel details p { margin: 6px 0 }
+.og-list { max-height: 220px; overflow-y: auto }
+.og-model { position: sticky; top: calc(14px + var(--sat, 0px)) }
+.og-exercise { text-align: start; color: var(--label); line-height: 1.45; min-height: 56px }
+.og-exercise small { display: block }
+.og-soft, .og-primary, .og-panel input, .og-panel select, .og-panel textarea {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border-radius: 5px;
+  background: var(--surface-2); color: var(--og-tint);
+  font-weight: 550;
+  font-size: 15px;
+  border: 0;
+}
+.og-primary { color: var(--on-acc); background: var(--acc) }
+.og-panel label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px }
+.og-panel input, .og-panel textarea, .og-panel select { color: var(--label); font-size: 16px; font-weight: 400 }
+.og-panel label input, .og-panel label select { width: 48% }
+.og-panel textarea { width: 100%; resize: vertical }
+.og-modal { width: min(460px, 94vw); margin: auto; padding: 0; max-height: 86vh; background: var(--surface); color: var(--label); border: 0; border-radius: 5px; overflow-y: auto }
+.og-modal::backdrop { background: #0009 }
+.og-numbers, .og-chart { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px }
+.og-numbers span { padding: 12px; border-radius: 5px; background: var(--surface-2); color: var(--label-2); font-size: 13px }
+.og-numbers b { display: block; color: var(--label); margin-top: 6px; font-size: 16px }
+.og-chart { grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 13px }
+.og-chart small { font-size: 11px }
+.og-chart span { margin: 6px auto; display: flex; align-items: end; height: 100px; width: 65%; max-width: 30px; border-radius: 5px; background: var(--surface-2) }
+.og-chart i { width: 100%; background: var(--acc); border-radius: inherit }
+@media (max-width: 740px) {
+  .og-split { grid-template-columns: minmax(0, 1fr) }
+  .og-model { position: static }
+  .og-panel { padding: 16px }
+}
+@media (max-width: 670px) {
+  .og-tabs button { flex-direction: column; gap: 4px; padding: 7px 0 9px; font-size: .82rem }
+  .og-head h1 { font-size: 21px }
+  .og-head { gap: 6px; margin-bottom: 12px }
+  .og-day { font-size: 13px; gap: 0 }
+  .og-day button { min-width: 34px }
+  .og-day button:last-child { padding-inline: 8px }
+  .og-day label { padding-inline: 6px }
+  .og-numbers span { padding: 8px }
+}
+@media (max-width: 359px) {
+  .og-head { gap: 3px }
+  .og-head h1 { font-size: 20px }
+  .og-day { font-size: 12px }
+  .og-day label { padding-inline: 1px }
+  .og-day button:last-child { padding-inline: 4px }
+  .og-panel { padding: 14px }
+}
+.og-well .og-soft, .og-well .og-primary {
+  border: 1px solid var(--og-edge); box-shadow: inset 0 1px var(--og-key-top), 0 1px 1px #0002;
+}
+.og-well .og-soft:not([aria-pressed=true]) { color: var(--label) }
+.og-modal { border: 1px solid var(--og-line); border-radius: 8px }
+.og-exercise { border-top: 1px solid var(--og-line); padding-top: 10px }
+.og-exercise > span:last-child { flex: 1; min-width: 0 }
+.og-exercise::after { content: '›'; color: var(--og-muted); font-size: 21px }

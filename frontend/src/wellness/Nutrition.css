@@ -1,0 +1,278 @@
+.nu {
+  --nu-ink: var(--og-tint, var(--acc-ink));
+  --nu-dim: var(--og-muted, var(--label-2));
+  --nu-line: var(--og-line, var(--sep));
+  --nu-panel: var(--og-panel, var(--surface));
+  --nu-key: var(--og-soft, var(--surface-2));
+  container: nutrition / inline-size;
+  color: var(--og-ink, var(--label));
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.nu h3 { margin: 0; font-size: 16px; font-weight: 650 }
+.nu small { display: block; color: var(--nu-dim); font-size: 13px }
+.nu button { min-height: 44px; font-weight: 600; padding: 0 4px; font-variant-numeric: tabular-nums }
+.nu button:disabled { opacity: .4 }
+.nu-grid, .nu-stack, .nu-card { display: grid; min-width: 0; align-content: start; gap: 12px }
+.nu-grid { align-items: start }
+.nu-card {
+  padding: 14px 16px;
+  background: var(--nu-panel);
+  border: 1px solid var(--nu-line);
+  border-radius: var(--og-radius, 7px);
+}
+.nu-row, .nu-split { display: flex; align-items: center; gap: 8px; justify-content: space-between }
+.nu-row > * { min-width: 0 }
+.nu button.nu-alt, .nu button.nu-primary {
+  padding: 0 12px;
+  border-radius: 5px;
+  background: var(--nu-key);
+  box-shadow: inset 0 1px var(--nu-line), 0 2px 0 #0003;
+  font-size: 14px;
+  transition: transform 65ms ease-out, background-color 65ms ease-out;
+}
+.nu button.nu-action { display: inline-flex; align-items: center; gap: 5px; font-size: 14px }
+.nu button.nu-action .icn { color: var(--nu-dim) }
+.nu button.nu-primary, .nu button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc) }
+.nu button.nu-primary { min-height: 48px; font-size: 15px }
+.nu button.nu-error, .nu .nu-error { color: var(--nu-ink); font-size: 14px }
+.nu-split button.nu-alt { flex: 1; padding: 0 2px; min-width: 0 }
+.nu button:active:not(:disabled) { background-color: var(--nu-line) }
+.nu button:is(.nu-primary, .nu-alt):active:not(:disabled) {
+  background-color: var(--nu-key);
+  color: var(--nu-ink);
+  box-shadow: inset 0 1px 2px #0003;
+  transform: translateY(1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nu button:is(.nu-primary, .nu-alt):active:not(:disabled) { transform: none; transition: none }
+}
+.nu-intake > .nu-row, .nu-editor-head { margin-block: -9px -5px }
+.nu-intake { gap: 8px }
+.nu-energy .nu-row { align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 17px }
+.nu-energy .nu-row > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 9px }
+.nu-energy strong { font-size: 36px; font-weight: 600; letter-spacing: -.035em; line-height: 1.05 }
+.nu-energy .nu-row > span { margin-inline-start: auto; font-size: 14px; color: var(--nu-dim) }
+.nu-energy[data-over=true] .nu-row > span, .nu-metric[data-over=true] .nu-value b, .nu-value i { color: var(--nu-ink) }
+.nu-value i { font-style: normal; margin-right: 3px }
+
+/* The scale ends at the target. Only draw a cursor if that target is known. */
+.nu-scale {
+  --bar: 7px;
+  --segments: linear-gradient(to right, var(--nu-panel) 1px, transparent 1px) 0 100% / 5% var(--bar) repeat-x;
+  position: relative;
+  min-width: 0;
+  height: var(--bar);
+  background: var(--nu-line);
+}
+.nu-scale::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--segments);
+}
+.nu-scale[data-major=true] { --bar: 8px; margin-bottom: 4px }
+.nu-scale[data-major=true][data-set=true] { margin-bottom: 21px }
+.nu-scale[data-major=true]::before {
+  top: -12px;
+  background:
+    var(--segments),
+    linear-gradient(to right, currentColor 1px, transparent 1px) 0 0 / 25% 10px repeat-x,
+    linear-gradient(to right, var(--nu-dim) 1px, transparent 1px) 0 5px / 2.5% 5px repeat-x,
+    linear-gradient(currentColor, currentColor) 100% 0 / 1px 10px no-repeat;
+}
+.nu-scale[data-set=false] { opacity: .6 }
+.nu-scale[data-set=true]::after {
+  content: '';
+  position: absolute;
+  left: clamp(0px, calc(var(--level) - 1px), calc(100% - 2px));
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--nu-ink);
+}
+.nu-scale[data-major=true][data-set=true]::after { top: -12px }
+.nu-ticks { position: absolute; inset: 100% 0 auto; color: var(--nu-dim); font-size: 11px }
+.nu-ticks span { position: absolute; top: 3px; width: max-content; white-space: nowrap; transform: translateX(-50%) }
+.nu-ticks span:first-child { transform: none }
+.nu-ticks span:last-child { transform: translateX(-100%) }
+.nu-energy-bar { background: var(--og-ink, var(--label)); height: 100%; width: var(--level) }
+.nu-scale progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+}
+.nu-scale progress::-webkit-progress-bar { background: transparent }
+.nu-scale progress::-webkit-progress-value { background: var(--og-ink, var(--label)) }
+.nu-scale progress::-moz-progress-bar { background: var(--og-ink, var(--label)) }
+.nu-macros {
+  display: grid;
+  grid-template-columns: auto minmax(26px, 1fr) minmax(0, max-content);
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--nu-line);
+}
+.nu-metric { display: contents; font-size: 14px }
+.nu-value { color: var(--nu-dim); font-size: 13px; text-align: right }
+.nu-value b { font-size: 15px; color: var(--og-ink, var(--label)); font-weight: 600 }
+.nu-water {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px 10px;
+  padding-top: 5px;
+  padding-bottom: 16px;
+}
+.nu-water > .nu-row { display: contents }
+.nu-water .nu-action { grid-area: 1 / 3 }
+.nu-water .nu-value { grid-area: 1 / 2; text-align: start }
+.nu-water b { font-size: 18px }
+.nu-water .nu-scale, .nu-water .nu-split { grid-column: 1 / -1 }
+.nu-water button.nu-alt { font-size: 15px }
+.nu-meals { gap: 0; padding-bottom: 8px }
+.nu-meals > .nu-row { padding-bottom: 12px; border-bottom: 1px solid var(--nu-line) }
+.nu-meal { padding-block: 8px }
+.nu-meal + .nu-meal, .nu-line { border-top: 1px solid var(--nu-line) }
+.nu-meal-head { flex-wrap: wrap }
+.nu-meal-name { display: flex; align-items: center; gap: 10px; margin-inline-end: auto }
+.nu-meal-name .icn { color: var(--nu-dim) }
+.nu-meal-head > button { white-space: nowrap }
+.nu-meal button.nu-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  width: 100%;
+  text-align: start;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 5px 0 5px 30px;
+}
+.nu-entry small { display: flex; align-items: baseline; gap: 5px }
+.nu-entry data { width: 5em; text-align: end }
+.nu-entry data:last-child { width: 6em; color: var(--og-ink, var(--label)) }
+.nu-week { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 4px }
+.nu-week > div { display: grid; align-content: end; justify-items: center; gap: 6px; font-size: 12px }
+.nu-week i { width: 44%; max-width: 25px; background: var(--nu-line) }
+.nu-week i[data-logged="true"] { background: var(--nu-dim) }
+.nu-week > div:last-child i[data-logged="true"] { background: var(--nu-ink) }
+.nu-week span { color: var(--nu-dim) }
+.nu-dialog {
+  position: fixed; inset: 0; margin: auto; color: var(--label); background: var(--og-panel, var(--surface));
+  width: min(450px, calc(100% - 24px)); max-height: 85dvh; border: 1px solid var(--nu-line); border-radius: var(--og-radius, 7px);
+  padding: 18px; overscroll-behavior: contain;
+}
+.nu-dialog::backdrop { background: rgba(0, 0, 0, .6) }
+.nu-dialog .nu-stack { gap: 12px }
+.nu-dialog .nu-row:empty { display: none }
+.nu-dialog .nu-line { padding: 5px 0 }
+.nu-dialog .nu-food { display: grid; text-align: start; flex: 1; padding: 6px 0; gap: 2px; overflow-wrap: anywhere }
+.nu-dialog .nu-food small { font-weight: 400 }
+.nu-dialog input, .nu-dialog select {
+  color: var(--label); font-size: 16px; min-width: 0; background: var(--og-soft, var(--surface-2)); border: 0;
+  border-radius: 5px; padding: 10px; min-height: 44px;
+}
+.nu-dialog .nu-search { width: 100%; padding-inline: 14px }
+.nu-search-box { position: relative }
+.nu-search-box .icn { position: absolute; left: 12px; top: 12px; color: var(--nu-dim); pointer-events: none }
+.nu-search-box input.nu-search { padding-left: 40px; padding-right: 8px }
+.nu-field { display: grid; grid-template-columns: 4.5em minmax(0,1fr) 2em; gap: 10px; align-items: center }
+.nu-field input { text-align: right; width: 100%; font-variant-numeric: tabular-nums }
+.nu-field span:last-child { color: var(--nu-dim) }
+.nu-preview {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  padding: 14px; border-radius: 5px; background: var(--og-soft, var(--surface-2));
+}
+.nu-preview div:first-child b { color: var(--nu-ink) }
+.nu-guide { border-top: 1px solid var(--nu-line); margin: 4px 0 -7px }
+.nu-guide summary {
+  display: flex; align-items: center; gap: 12px; min-height: 45px;
+  cursor: pointer; font-size: 14px; list-style: none;
+}
+.nu-guide summary::-webkit-details-marker { display: none }
+.nu-guide summary small { margin-inline-start: auto }
+.nu-guide summary::after {
+  content: ""; width: 7px; height: 7px; margin: 0 4px 4px;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+.nu-guide[open] summary { color: var(--nu-ink) }
+.nu-guide[open] summary::after { transform: rotate(225deg); margin-bottom: -4px }
+.nu-guide .nu-stack { font-size: 14px; line-height: 1.6; padding: 3px 0 8px }
+.nu-guide p, .nu-guide dl, .nu-guide dd { margin: 0 }
+.nu-guide-standards {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block-end: 1px solid var(--nu-line);
+}
+.nu-guide-standards button {
+  font-size: 14px; color: var(--nu-dim); border-radius: 0;
+  border-block-end: 2px solid transparent;
+}
+.nu .nu-guide-standards button[aria-pressed="true"] {
+  background: transparent; color: var(--nu-ink); border-color: currentColor;
+}
+.nu-guide-amounts dt small { display: block }
+.nu-guide-amounts div {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 7px 0;
+  border-bottom: 1px solid var(--nu-line);
+}
+.nu-guide-amounts dd { font-weight: 600; flex-shrink: 0 }
+.nu-guide-examples .nu-row { padding: 8px 0; border-block-start: 1px solid var(--nu-line) }
+.nu-guide-examples .nu-action { flex-shrink: 0; color: var(--nu-ink) }
+.nu-guide-source { border-top: 1px solid var(--nu-line); padding-top: 10px }
+.nu .nu-atlas {
+  padding: 7px 0 0; margin-top: 4px; font-size: 14px;
+  border-top: 1px solid var(--nu-line);
+}
+.nu-atlas small { margin-inline-start: auto; font-weight: 400 }
+.nu-atlas > span { font-size: 20px; margin-inline: 4px; color: var(--nu-dim) }
+.nu-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.nu-results { flex-wrap: wrap; gap: 4px }
+.nu .nu-results select { font-size: 14px; padding-inline: 7px }
+.nu .nu-filters select { width: 100%; font-size: 14px; padding-inline: 8px }
+.nu .nu-priority { flex-shrink: 0; font-size: 13px; color: var(--nu-dim); white-space: nowrap; font-weight: 500 }
+.nu .nu-priority[data-level=prefer] { color: inherit; font-weight: 650 }
+.nu .nu-priority[data-level=limit], .nu .nu-priority[data-level=avoid] { color: var(--nu-ink) }
+.nu .nu-priority[data-level=avoid] { border: 1px solid; border-radius: 3px; padding: 1px 6px }
+.nu-profile { font-size: 14px; padding-top: 12px; border-top: 1px solid var(--nu-line) }
+.nu-profile p { margin: 6px 0; line-height: 1.55 }
+.nu-gi { margin: 12px 0; padding: 10px 12px; background: var(--nu-key); border-radius: 4px }
+.nu-gi small { margin-top: 4px }
+.nu-readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 5px 0 12px; column-gap: 14px }
+.nu-readings div { padding: 6px 0; border-block-end: 1px solid var(--nu-line) }
+.nu-readings dt { color: var(--nu-dim); font-size: 13px }
+.nu-readings dd { margin: 2px 0 0; font-weight: 600 }
+.nu-profile summary { padding-block: 12px; color: var(--nu-ink); cursor: pointer; font-weight: 600 }
+.nu-profile details + details { border-top: 1px solid var(--nu-line) }
+.nu-profile details p, .nu-profile details > small { font-size: 13px; color: var(--nu-dim); line-height: 1.6 }
+@media (min-width: 390px) {
+  .nu-profile > .nu-readings:first-of-type { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 6px }
+}
+@container nutrition (min-width: 690px) {
+  .nu-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .nu-grid > :last-child { grid-column: 1 }
+  .nu-grid > :nth-child(2) { grid-column: 2; grid-row: 1 / span 2 }
+}
+@container nutrition (max-width: 350px) {
+  .nu-card { padding-inline: 13px }
+  .nu-week > div { font-size: 11px }
+  .nu-metric { font-size: 13px }
+  .nu-macros { column-gap: 8px }
+  .nu-meal-head, .nu-meal-name, .nu-water { column-gap: 6px }
+  .nu-meal-head button.nu-alt { padding: 0 8px }
+  .nu-meal button.nu-entry { padding-inline-start: 0 }
+  .nu-entry small { gap: 3px }
+  .nu-water button.nu-alt { font-size: 14px }
+  .nu-water .nu-action .icn { display: none }
+}
+@container nutrition (max-width: 280px) {
+  .nu-macros { grid-template-columns: minmax(0, 1fr) }
+  .nu-macros .nu-scale { grid-column: 1 / -1 }
+  .nu-macros .nu-metric { display: grid; grid-column: 1 / -1; grid-template-columns: auto 1fr; row-gap: 6px }
+  .nu-macros .nu-value { grid-area: 1 / 2 }
+  .nu-meal button.nu-entry { grid-template-columns: 1fr; gap: 3px }
+  .nu-entry small { justify-content: end }
+}

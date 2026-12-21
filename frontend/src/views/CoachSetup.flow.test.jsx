@@ -229,6 +229,21 @@ describe('CoachSetup — bringing your own key', () => {
     expect(localModels).toHaveBeenCalledWith({ provider: 'anthropic', baseUrl: null }, 'sk-typed')
   })
 
+  it('selecting Bailian never tries a credential saved for a different destination', async () => {
+    vi.mocked(getApiKey).mockResolvedValue('other-provider')
+    vi.mocked(localModels).mockResolvedValue({ ok: true, models: ['qwen-plus'] })
+    await mount(); await settle(); await openByok()
+    await click(chip('OpenAI-compatible endpoint'))
+    await click(chip('阿里云百炼 · 北京 · Qwen Plus'))
+    await click(btn('Test it')); await settle()
+    expect(localModels).not.toHaveBeenCalled()
+    const fixture = 'sk-' + 'x'.repeat(28)
+    typeIn(field('password'), fixture)
+    await click(btn('Test it')); await settle()
+    expect(localModels).toHaveBeenCalledWith({ provider: 'compatible', baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1' }, fixture)
+    expect(host.querySelector('select').value).toBe('qwen-plus')
+  })
+
   it('the OpenAI-compatible endpoint needs no key at all', async () => {
     await mount(); await openByok()
     await click(chip('OpenAI-compatible endpoint'))
@@ -325,7 +340,7 @@ describe('CoachSetup — listing the models', () => {
     expect(mocks.toast).toHaveBeenCalledWith('Could not connect')
   })
 
-  it('switching provider throws the list away — a model name is not portable', async () => {
+  it('switching provider clears both the previous key and model list', async () => {
     vi.mocked(localModels).mockResolvedValue({ ok: true, models: ['claude-opus-5'] })
     await withKey()
     await click(btn('Test it')); await settle()
@@ -334,10 +349,15 @@ describe('CoachSetup — listing the models', () => {
     await click(chip('Google Gemini'))
     expect(host.querySelector('select')).toBe(null)
     expect(btn('Save and use the Coach')).toBeUndefined()
+    expect(field('password').value).toBe('')
+    vi.mocked(localModels).mockClear()
+    await click(btn('Test it')); await settle()
+    expect(localModels).not.toHaveBeenCalled()
 
     vi.mocked(localModels).mockResolvedValue({ ok: true, models: [HTTP_PROVIDERS.gemini.defaultModel] })
+    typeIn(field('password'), 'new-provider-fixture')
     await click(btn('Test it')); await settle()
-    expect(localModels).toHaveBeenLastCalledWith({ provider: 'gemini', baseUrl: null }, 'sk-1')
+    expect(localModels).toHaveBeenLastCalledWith({ provider: 'gemini', baseUrl: null }, 'new-provider-fixture')
     expect(host.querySelector('select').value).toBe(HTTP_PROVIDERS.gemini.defaultModel)
   })
 })
