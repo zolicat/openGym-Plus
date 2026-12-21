@@ -8,6 +8,17 @@ data/
 
 # Local config
 .env
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.mobileprovision
+**/keystore.properties
+**/key.properties
+*.apk
+*.apk.idsig
+*.aab
+*.ipa
 
 # Build output / deps
 frontend/dist/

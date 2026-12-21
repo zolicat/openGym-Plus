@@ -1,5 +1,7 @@
 # openGym Contributor License Agreement
 
+> This is an archived upstream agreement for contributors to DuarteSantos8/openGym. For contributions to openGym+ see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 Thank you for contributing to openGym. This agreement makes clear what rights you give the
 project when you contribute, so that openGym can keep being developed, published (including in
 app stores) and supported over the long term. Please read it once; signing takes a comment on

@@ -1,5 +1,25 @@
 # Third-party notices
 
+## openGym+ · Android 1.4.7 build 20071
+
+Modified by [zolicat](https://github.com/zolicat/openGym-Plus) on 2026-12-21, based on
+[openGym 1160bc00](https://github.com/DuarteSantos8/openGym/tree/1160bc003c7f568482331a089dcba18e6a472036).
+This unofficial, non-commercial fork adds Chinese nutrition tools, an offline anatomical viewer,
+rehabilitation timers, a recovery journal, weekly literature summaries and backup and permission fixes.
+The application code continues under [AGPL-3.0-or-later](LICENSE), as declared in the upstream
+[frontend](frontend/package.json) and [API](api/package.json) packages. The upstream app store
+exception does not apply to this fork. The separate terms below continue to govern their respective assets.
+
+| Material | Attribution and terms |
+| --- | --- |
+| Exercise stills and animations | © Aliaksandr Makatserchyk, Gym visual. Unmodified media up to 180 px retained with the [original media notice](catalogue/media/NOTICE.md). See the exercise media section below. |
+| Anatomical model, mapping and model shown in the viewer screenshot | Écorché by Charleeh, based on BodyParts3D © The Database Center for Life Science and Z-Anatomy by Gauthier Kervyn. The adapted model and its data are CC BY-SA 4.0. See [modifications](frontend/public/anatomy/NOTICE.txt), [credits](frontend/public/anatomy/ATTRIBUTION.md) and [terms](frontend/public/anatomy/LICENSES/CC-BY-SA-4.0.txt). |
+| Three.js | [MIT notice](THREE-LICENSE.txt). |
+| Rehabilitation library | Selected and reorganized 76 movements from [Open Rehab Exercises](https://github.com/cutemo0953/open-rehab-exercises/tree/e6b73ace2d07836d1a3363f4630214fea64128f1), © 2026 iRehab / Deno Orthopaedics, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted to Simplified Chinese, regrouped by region and omitted stage-specific progression. References for additional movements are recorded in [RehabLibrary.json](frontend/src/wellness/RehabLibrary.json). |
+| Nutrition | [USDA FoodData Central](https://fdc.nal.usda.gov/api-guide.html), public domain, with a [CC0 compilation](https://github.com/DavidArthur2/food-nutrition-dataset). Chinese labels, categories and reading guidance added. See [GI sources](frontend/src/wellness/NutritionGI.js) and [guide references](ANDROID-WELLNESS.md). |
+
+## Original openGym notices
+
 openGym — Copyright (C) 2026 Duarte Santos.
 openGym's own code is licensed under the **GNU AGPL v3.0** (see [LICENSE](LICENSE)).
 

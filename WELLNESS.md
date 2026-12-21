@@ -1,5 +1,7 @@
 # openGym+ 中文健康增强版
 
+本文记录早期 iOS 构建。当前安卓发行版请看 [Android 使用与构建说明](ANDROID-WELLNESS.md)。
+
 版本 1.4.7+wellness.1，iOS 构建号 8801，应用标识 `local.opengym.wellness`。这是基于 [openGym 1160bc00](https://github.com/DuarteSantos8/openGym/tree/1160bc003c7f568482331a089dcba18e6a472036) 制作的个人非商业分支。原版和增强版的数据目录独立。
 
 ## 在 iPad 上使用
@@ -56,5 +58,4 @@ node scripts/wellness-bench.mjs
 - [openGym](https://github.com/DuarteSantos8/openGym) 版本 1.4.7。增强版新增健康界面和数据模型、资料包与测试，调整首页、首次语言选择、同步和恢复保护、教练地址及 iOS 标识。按随附 LICENSE 使用源码。标准清晰度运动素材由 Gym visual 授权，保留未修改的 180 像素版本，限非商业 openGym 分支，请遵守 NOTICE.md 和 catalogue/media/NOTICE.md 的独立许可。
 - 康复资料来自 [Open Rehab Exercises](https://github.com/cutemo0953/open-rehab-exercises/tree/e6b73ace2d07836d1a3363f4630214fea64128f1)，© 2026 iRehab / Deno Orthopaedics，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。节选 76 项动作，繁体转简体，重新整理部位与分类，省略依赖具体术后阶段的进阶安排。
 - 食物资料由 [USDA FoodData Central](https://fdc.nal.usda.gov/) 的 [CC0 整理集](https://github.com/DavidArthur2/food-nutrition-dataset) 转换，添加中文名称和索引。编号可供核对。没有逐项验证实验室数据。
-- [Three.js](https://github.com/mrdoob/three.js) 按 MIT 许可使用，详见 THREE-LICENSE.txt。部位选择模型为本分支程序化生成。
-
+- [Three.js](https://github.com/mrdoob/three.js) 按 MIT 许可使用，详见 THREE-LICENSE.txt。当前安卓人体模型改编自 Charleeh 的 Écorché，以 CC BY-SA 4.0 共享，详见[署名和修改说明](frontend/public/anatomy/NOTICE.txt)。

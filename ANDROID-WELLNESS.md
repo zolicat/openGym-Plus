@@ -2,6 +2,8 @@
 
 **1.4.7 · 构建 20071**　应用标识 `local.opengym.wellness`。可直接覆盖安装 20070，保留原有记录。
 
+[GitHub 发行页](https://github.com/zolicat/openGym-Plus/releases/tag/v1.4.7-20071) 提供安卓安装包和对应源码。应用内源码入口仍指向上游。请从发行页下载增强版并核验签名，同一目录下可运行 `shasum -a 256 -c SHA256-Android.txt` 核对 GitHub 安装包。
+
 ## 20071 更新
 
 ### 本周观点
