@@ -23,7 +23,7 @@ def verify(apk):
     print(next(line for line in cert.splitlines() if "certificate SHA-256 digest" in line))
     info = output("aapt2", "dump", "badging", apk)
     app_id = "local.opengym.wellness"
-    for value in (f"package: name='{app_id}'", "versionCode='20071'", "openGym+",
+    for value in (f"package: name='{app_id}'", "versionCode='20072'", "openGym+",
                   "minSdkVersion:'24'", "targetSdkVersion:'36'", "arm64-v8a", "armeabi-v7a"):
         check(value in info, f"Missing APK metadata: {value}")
     for value in ("android.permission.REQUEST_INSTALL_PACKAGES", "application-debuggable"):

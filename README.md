@@ -2,7 +2,7 @@
 
 **从一块肌肉找到动作，从一顿饭看懂一天的摄入。** openGym+ 把训练、饮食、康复计时和恢复日记放在同一份本地档案里。第一次打开就能开始记录，无需注册或部署服务器。
 
-[**下载 Android APK**](https://github.com/zolicat/openGym-Plus/releases/download/v1.4.7-20071/openGym-Wellness-1.4.7-20071.apk)  ·  [版本与校验](https://github.com/zolicat/openGym-Plus/releases/tag/v1.4.7-20071)  ·  [使用与构建](ANDROID-WELLNESS.md)  ·  [English](README.en.md)
+[**下载 Android APK**](https://github.com/zolicat/openGym-Plus/releases/download/v1.4.7-20072/openGym-Wellness-1.4.7-20072.apk)  ·  [版本与校验](https://github.com/zolicat/openGym-Plus/releases/tag/v1.4.7-20072)  ·  [使用与构建](ANDROID-WELLNESS.md)  ·  [English](README.en.md)
 
 | 3D 人体图 | 饮食记录 | 康复计时 | 本周观点 |
 | :--: | :--: | :--: | :--: |
@@ -10,7 +10,9 @@
 
 截图来自 Android 模拟器，记录为测试数据。[人体模型署名与改动](frontend/public/anatomy/NOTICE.txt)
 
-## 试试这四件事
+## 试试这五件事
+
+- **练一次稳稳起身。** 首页进入「形体训练」，选择「坐下与起身」，按准备、动作、收尾三步观察。试做时如果发现自己需要猛冲，点选对应情况，查看调整提示后回看分解。六项练习均可离线使用，无需摄像头。
 
 - **查一个动作。** 旋转人体图，点选前臂、背阔肌等 21 个肌群，或切换到膝、腕等 15 个部位。按部位筛选力量训练、康复和拉伸动作。动作演示与模型均可离线使用。
 - **记一顿饭。** 在 21 类、461 种食物中查找食材，区分生重和熟重，输入实际克数。可对照纤维、维生素、矿物质与有资料的 GI 参考值。另有中国、美国、欧洲和世界卫生组织的膳食参考。
@@ -19,10 +21,10 @@
 
 ## 安装与迁移
 
-本仓库维护基于 [openGym 1.4.7](https://github.com/DuarteSantos8/openGym/tree/1160bc003c7f568482331a089dcba18e6a472036) 的非官方、非商业分支。当前发布 **Android 1.4.7（20071）**。最低 Android 7.0，支持 ARM64 和 ARMv7，建议保持系统 WebView 最新。
+本仓库维护基于 [openGym 1.4.7](https://github.com/DuarteSantos8/openGym/tree/1160bc003c7f568482331a089dcba18e6a472036) 的非官方、非商业分支。当前发布 **Android 1.4.7（20072）**。最低 Android 7.0，支持 ARM64 和 ARMv7，建议保持系统 WebView 最新。
 
 1. 在 [Releases](https://github.com/zolicat/openGym-Plus/releases/latest) 下载以 `.apk` 结尾的文件，安装后选「在此设备上使用」。
-2. 已装同签名增强版 20070 的设备可以直接覆盖升级。原版和增强版的应用标识不同，迁移请先导出完整备份，在「设置 → 数据与备份」中导入并核对。
+2. 已装同签名增强版 20071 的设备可以直接覆盖升级。原版和增强版的应用标识不同，迁移请先导出完整备份，在「设置 → 数据与备份」中导入并核对。
 3. 本版关闭了上游 APK 更新器。更新请回到本仓库。自行签名的包无法覆盖这里的签名版。
 
 ## 周日的研究简报

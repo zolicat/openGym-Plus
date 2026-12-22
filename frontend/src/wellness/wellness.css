@@ -46,7 +46,7 @@
 .og-head button:disabled, .og-panel button:disabled { opacity: .5 }
 .og-tabs {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   margin-bottom: 12px; gap: 2px; padding: 3px; background: var(--og-well); border: 1px solid var(--og-line); border-radius: 7px;
 }
 .og-tabs button {

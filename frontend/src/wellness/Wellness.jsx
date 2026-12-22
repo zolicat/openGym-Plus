@@ -11,6 +11,7 @@ const Nutrition = lazy(() => import('./Nutrition.jsx'))
 const Rehab = lazy(() => import('./Rehab.jsx'))
 const Recovery = lazy(() => import('./Recovery.jsx'))
 const Explore = lazy(() => import('./Explore.jsx'))
+const Posture = lazy(() => import('./Posture.jsx'))
 const Weekly = lazy(() => import('./Weekly.jsx'))
 const Packs = lazy(() => import('./Packs.jsx'))
 
@@ -56,8 +57,8 @@ export default function Wellness() {
   return <section className="og-well">
     <div className="og-head">
       <button type="button" onClick={() => nav('/home', { replace: true })} aria-label="回到首页"><Mark name="back" /></button>
-      <h1>{tab === 'weekly' ? '本周观点' : '健康'}</h1>
-      {tab !== 'packs' && tab !== 'anatomy' && tab !== 'weekly' && <Day date={date} choose={d => {
+      <h1>{tab === 'weekly' ? '本周观点' : tab === 'posture' ? '形体训练' : '健康'}</h1>
+      {tab !== 'posture' && tab !== 'packs' && tab !== 'anatomy' && tab !== 'weekly' && <Day date={date} choose={d => {
         // A date change remounts Rehab. Only the original tap should open its plan editor.
         if (muscleFilter?.moveId) setMuscleFilter({ ...muscleFilter, moveId: null })
         setPicked(d === todayISO() ? null : d)
@@ -73,6 +74,7 @@ export default function Wellness() {
       {tab === 'recovery' && <Recovery {...props} key={date + filter} S={S} region={filter} />}
       {tab === 'anatomy' && <Explore data={data} region={region} muscle={muscle}
         onSelect={(region, muscle) => select({region, muscle})} open={(id, match) => switchTab(id, true, match)} />}
+      {tab === 'posture' && <Posture />}
       {tab === 'weekly' && <Weekly key={params.get('issue')} requested={params.get('issue')} />}
       {tab === 'packs' && <Packs {...props} S={S} />}
     </Suspense>
