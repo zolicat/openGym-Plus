@@ -80,7 +80,7 @@ export default function Posture() {
           onClick={()=>{play(false);setProblem(i)}}>{issue}<span>{problem===i?'−':'＋'}</span></button>)}
         {problem!==null && <div className="pt-hint" role="status">
           <b>试试这样调整</b><p>{lesson.check[problem][1]}</p>
-          <button onClick={()=>{setStep(0);play(true);showDemo()}}>再看分解 ↻</button>
+          <button onClick={()=>{setStep(0);play(true);showDemo()}}>再看分解</button>
         </div>}
         <button className="pt-primary" disabled={done.includes(index)} onClick={()=>{play(false);setDone([...done,index])}}>
           {done.includes(index)?'✓ 本次已练习':'标记已练习'}</button>
